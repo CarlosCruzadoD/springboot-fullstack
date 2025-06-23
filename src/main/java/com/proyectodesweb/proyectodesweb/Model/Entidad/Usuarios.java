@@ -39,4 +39,70 @@ public class Usuarios implements Serializable {
     @Column(name = "Contrasena")
     private String Contrasena;
 
+    public Long getId_Usuario() {
+        return id_Usuario;
+    }
+
+    public void setId_Usuario(Long id_Usuario) {
+        this.id_Usuario = id_Usuario;
+    }
+
+    public String getNombre() {
+        return Nombre;
+    }
+
+    public void setNombre(String nombre) {
+        Nombre = nombre;
+    }
+
+    public String getApellido() {
+        return Apellido;
+    }
+
+    public void setApellido(String apellido) {
+        Apellido = apellido;
+    }
+
+    public Long getDNI() {
+        return DNI;
+    }
+
+    public void setDNI(Long dNI) {
+        DNI = dNI;
+    }
+
+    public String getTelefono() {
+        return Telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        Telefono = telefono;
+    }
+
+    public String getDireccion() {
+        return Direccion;
+    }
+
+    public void setDireccion(String direccion) {
+        Direccion = direccion;
+    }
+
+    public String getCorreo() {
+        return Correo;
+    }
+
+    public void setCorreo(String correo) {
+        Correo = correo;
+    }
+
+    public String getContrasena() {
+        return Contrasena;
+    }
+
+    public void setContrasena(String contrasena) {
+        Contrasena = contrasena;
+    }
+
+    
+
 }
