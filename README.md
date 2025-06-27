@@ -1,10 +1,8 @@
-Base de datos: 
-
 CREATE DATABASE libreriaSpring;
 USE libreriaSpring;
 
-CREATE TABLE IF NOT EXISTS Usuarios (
-    id_Usuario INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS Trabajadores (
+    id_Trabajador INT AUTO_INCREMENT PRIMARY KEY,
     Nombre VARCHAR(100) NOT NULL,
     Apellido VARCHAR(100) NOT NULL,
     DNI VARCHAR(20) UNIQUE NOT NULL,
@@ -14,7 +12,6 @@ CREATE TABLE IF NOT EXISTS Usuarios (
     Contrasena VARCHAR(300)
 );
 
-SELECT * from Usuarios;
 
 CREATE TABLE IF NOT EXISTS Categorias (
     id_Categoria INT AUTO_INCREMENT PRIMARY KEY,
@@ -34,27 +31,12 @@ CREATE TABLE IF NOT EXISTS Libros (
 );
 
 CREATE TABLE IF NOT EXISTS Prestamos (
-    id_Prestamo INT AUTO_INCREMENT PRIMARY KEY,
-    id_Usuario INT NOT NULL,
-    Fecha_Prestamo DATE NOT NULL,
-    Fecha_Devolucion_Estimada DATE NOT NULL,
-    Estado ENUM('Activo', 'Devuelto', 'Retrasado') DEFAULT 'Activo',
-    FOREIGN KEY (id_Usuario) REFERENCES Usuarios(id_Usuario)
-);
-
-CREATE TABLE IF NOT EXISTS Historial (
-    id_Historial INT AUTO_INCREMENT PRIMARY KEY,
-    id_Prestamo INT NOT NULL,
-    id_Libro INT NOT NULL,
-    Cantidad INT DEFAULT 1,
-    FOREIGN KEY (id_Prestamo) REFERENCES Prestamos(id_Prestamo),
-    FOREIGN KEY (id_Libro) REFERENCES Libros(id_Libro)
-);
-
-CREATE TABLE IF NOT EXISTS Devoluciones (
-    id_Devolucion INT AUTO_INCREMENT PRIMARY KEY,
-    id_Prestamo INT NOT NULL,
+    id_Prestamo 	INT AUTO_INCREMENT PRIMARY KEY,
+    id_Trabajador 	INT NOT NULL,
+    id_Libro 	INT NOT NULL,
+    Fecha_Prestamo 	DATE NOT NULL,
     Fecha_Devolucion DATE NOT NULL,
-    Observaciones TEXT,
-    FOREIGN KEY (id_Prestamo) REFERENCES Prestamos(id_Prestamo)
+    Estado VARCHAR(20), -- 'Activo', 'Devuelto', 'Retrasado'
+    FOREIGN KEY (id_Trabajador) REFERENCES Trabajadores(id_Trabajador),
+    FOREIGN KEY (id_Libro) REFERENCES Libros(id_Libro)
 );
