@@ -52,6 +52,7 @@
                                             <th>Telefono</th>
                                             <th>Rol</th>
                                             <th>Estado</th>
+                                            <th>Acciones</th>
                                         </tr>
                                     </thead>
                                     <tfoot>
@@ -63,6 +64,7 @@
                                             <th>Telefono</th>
                                             <th>Rol</th>
                                             <th>Estado</th>
+                                            <th>Acciones</th>
                                         </tr>
                                     </tfoot>
                                     <tbody>
@@ -74,6 +76,11 @@
                                         <td th:text="${item.t_phone}"></td>
                                         <td th:text="${item.t_rol}"></td>
                                         <td th:text="${item.t_state}"></td>
+                                        <td>
+                                            <button type="button" class="btn btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i></button>
+                                            |
+                                            <button type="button" class="btn btn-outline-danger"><i class="fa-solid fa-trash-can"></i></button>
+                                        </td>
                                         </tr>
                                     </tbody>
                                 </table>
