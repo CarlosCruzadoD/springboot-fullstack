@@ -20,4 +20,25 @@ public class TrabajadorService implements ITrabajadorService {
         return (List<Trabajador>)trabajadorDAO.findAll();
     }
 
+    @Override
+    public String guardarTrabajador(Trabajador trabajador) {
+        try{
+            trabajadorDAO.save(trabajador);
+            return "Trabajador registrado correctamente";
+        }catch(Exception e){
+            return "Error: " + e.getMessage();
+        }
+    }
+
+    @Override
+    public Trabajador buscarTrabajador(Long id) {
+        return trabajadorDAO.findById(id).get();
+    }
+
+    @Override
+    public String eliminarTrabajador(Long id) {
+        trabajadorDAO.deleteById(id);
+        return "Se elimino el trabajador";
+    }
+
 }
