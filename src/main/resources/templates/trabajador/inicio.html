@@ -26,12 +26,62 @@
 
                     <!-- Page Heading -->
                     <h1 class="h3 mb-2 text-gray-800">Trabajadores</h1>
+                    <div th:if="${mensaje != null}" class="alert alert-success alert-dismissible fade show" role="alert">
+                        <strong>Mensaje!</strong> <span th:text="${mensaje}"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
                     <div class="card shadow mb-4">
                         <div class="card-header py-3">
                             <h6 class="m-0 font-weight-bold text-primary">Agregar Trabajador</h6>
                         </div>
                         <div class="card-body">
-                            <button type="button" class="btn btn-outline-success"><i class="fa-solid fa-plus"></i> CREAR TRABAJADOR</button>
+                            <form th:action="@{/trabajador/guardar}" th:object="${trabajador}" class="user needs-validation" method="post" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{nombre}" type="text" class="form-control form-control-user" placeholder="Ingrese Nombres" required />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{apellidos}" type="text" class="form-control form-control-user" placeholder="Ingrese Apellidos" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{dni}" maxlength="8" pattern="^\d{8,9}$" type="text" class="form-control form-control-user" placeholder="Ingrese DNI" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{email}" type="email" class="form-control form-control-user" placeholder="Ingrese Email" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{contrasena}" type="password" class="form-control form-control-user" placeholder="Ingrese Contraeña" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="password" class="form-control form-control-user" placeholder="Confirmar Contraseña">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <input th:field="*{telefono}" maxlength="9" type="text" class="form-control form-control-user" placeholder="Ingrese Telefono" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <select th:field="*{rol}" class="form-control mt-2" required>
+                                            <option value="">Seleccione Rol</option>
+                                            <option value="admin" >Administrador</option>
+                                            <option value="trabajador" >Trabajador</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-outline-success"><i class="fa-solid fa-plus"></i> CREAR TRABAJADOR</button>
+                                    </div>
+                                </div>
+                                
+                            </form>
                         </div>
                     </div>
 
@@ -69,13 +119,13 @@
                                     </tfoot>
                                     <tbody>
                                         <tr th:each="item: ${listaTrabajadores}">
-                                        <td th:text="${item.t_name}"></td>
-                                        <td th:text="${item.t_lastname}"></td>
-                                        <td th:text="${item.t_email}"></td>
-                                        <td th:text="${item.t_dni}"></td>
-                                        <td th:text="${item.t_phone}"></td>
-                                        <td th:text="${item.t_rol}"></td>
-                                        <td th:text="${item.t_state}"></td>
+                                        <td th:text="${item.nombre}"></td>
+                                        <td th:text="${item.apellidos}"></td>
+                                        <td th:text="${item.email}"></td>
+                                        <td th:text="${item.dni}"></td>
+                                        <td th:text="${item.telefono}"></td>
+                                        <td th:text="${item.rol}"></td>
+                                        <td th:text="${item.estado}"></td>
                                         <td>
                                             <button type="button" class="btn btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i></button>
                                             |
