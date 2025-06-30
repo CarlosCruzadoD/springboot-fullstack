@@ -19,31 +19,31 @@ public class Trabajador implements Serializable{
     private Long id_trabajador;
 
     @Column(name = "t_name")
-    private String t_name;
+    private String nombre;
 
     @Column(name = "t_lastname")
-    private String t_lastname;
+    private String apellidos;
 
     @Column(name = "t_email")
-    private String t_email;
+    private String email;
 
     @Column(name = "t_dni")
-    private String t_dni;
+    private String dni;
 
     @Column(name = "t_password")
-    private String t_password;
+    private String contrasena;
 
     @Column(name = "t_phone")
-    private String t_phone;
+    private String telefono;
 
     @Column(name = "t_rol")
-    private String t_rol;
+    private String rol;
 
     @Column(name = "t_date")
-    private String t_date;
+    private String fecha;
 
     @Column(name = "t_state")
-    private String t_state;
+    private String estado;
 
     public Long getId_trabajador() {
         return id_trabajador;
@@ -53,76 +53,78 @@ public class Trabajador implements Serializable{
         this.id_trabajador = id_trabajador;
     }
 
-    public String getT_name() {
-        return t_name;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setT_name(String t_name) {
-        this.t_name = t_name;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
-    public String getT_lastname() {
-        return t_lastname;
+    public String getApellidos() {
+        return apellidos;
     }
 
-    public void setT_lastname(String t_lastname) {
-        this.t_lastname = t_lastname;
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
-    public String getT_email() {
-        return t_email;
+    public String getEmail() {
+        return email;
     }
 
-    public void setT_email(String t_email) {
-        this.t_email = t_email;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public String getT_dni() {
-        return t_dni;
+    public String getDni() {
+        return dni;
     }
 
-    public void setT_dni(String t_dni) {
-        this.t_dni = t_dni;
+    public void setDni(String dni) {
+        this.dni = dni;
     }
 
-    public String getT_password() {
-        return t_password;
+    public String getContrasena() {
+        return contrasena;
     }
 
-    public void setT_password(String t_password) {
-        this.t_password = t_password;
+    public void setContrasena(String contrasena) {
+        this.contrasena = contrasena;
     }
 
-    public String getT_phone() {
-        return t_phone;
+    public String getTelefono() {
+        return telefono;
     }
 
-    public void setT_phone(String t_phone) {
-        this.t_phone = t_phone;
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 
-    public String getT_rol() {
-        return t_rol;
+    public String getRol() {
+        return rol;
     }
 
-    public void setT_rol(String t_rol) {
-        this.t_rol = t_rol;
+    public void setRol(String rol) {
+        this.rol = rol;
     }
 
-    public String getT_date() {
-        return t_date;
+    public String getFecha() {
+        return fecha;
     }
 
-    public void setT_date(String t_date) {
-        this.t_date = t_date;
+    public void setFecha(String fecha) {
+        this.fecha = fecha;
     }
 
-    public String getT_state() {
-        return t_state;
+    public String getEstado() {
+        return estado;
     }
 
-    public void setT_state(String t_state) {
-        this.t_state = t_state;
+    public void setEstado(String estado) {
+        this.estado = estado;
     }
+
+    
 
 }
