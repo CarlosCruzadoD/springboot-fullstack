@@ -4,20 +4,20 @@
 <body id="page-top">
     
     <!-- Page Wrapper -->
-    <div id="wrapper">
+    <div class="flex">
 
         <!-- Sidebar -->
-        <ul th:replace="~{layout/fragmento :: sidebar}"></ul>
+        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
         <!-- End of Sidebar -->
 
         <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
+        <main class= "w-full">
 
             <!-- Main Content -->
-            <div id="content">
+            <div >
 
                 <!-- Topbar -->
-                <nav th:replace="~{layout/fragmento :: navbar}"></nav>
+                <header th:replace="~{layout/fragmento :: navbar}"></header>
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->
@@ -364,7 +364,7 @@
             </footer>
             <!-- End of Footer -->
 
-        </div>
+        </main>
         <!-- End of Content Wrapper -->
 
     </div>

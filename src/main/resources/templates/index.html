@@ -10,10 +10,16 @@
                 </div>
                 <div class="flex-1 min-w-[1000px]  flex items-center justify-center ">
                     <div class="px-10 py-20 border-2 border-gray-300 max-w-[550px] w-full rounded-3xl text-gray-900">
-                        <div class="text-center mb-4">
+                        <div th:if="${modo == 'login'}" class="text-center mb-4">
                             <h2 class="text-2xl font-bold">Bienvenido de vuelta</h2>
                             <div>
                                 Accede a tu cuenta de biblioteca digital
+                            </div>
+                        </div>
+                        <div th:if="${modo == 'register'}" class="text-center mb-4">
+                            <h2 class="text-2xl font-bold">Bienvenido a la biblioteca</h2>
+                            <div>
+                                Crea una cuenta de biblioteca digital
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-3">
@@ -49,6 +55,15 @@
                                     placeholder="Contraseña"
                                 />
                             </div>
+                            <div th:if="${modo == 'register'}" class="flex flex-col my-4">
+                                <label for="exampleInputConfPassword" class="mb-1 text-gray-900 font-medium">Confirmar Contraseña</label>
+                                <input
+                                    type="password"
+                                    class="px-5 py-3 rounded-2xl border border-gray-300"
+                                    id="exampleInputConfPassword"
+                                    placeholder="Confirmar Contraseña"
+                                />
+                            </div>
                             <div class="flex justify-between my-5 font-medium">
                                 <div class="custom-control custom-checkbox small">
                                     <input
@@ -60,19 +75,25 @@
                                     >Recordarme</label
                                     >
                                 </div>
-                                <div class="">
+                                <div th:if="${modo == 'login'}">
                                     <a class="small" href="forgot-password.html">¿Olvidaste tu contraseña?</a>
                                     
                                 </div>
                             </div>
-                            <button class="w-full text-white font-bold py-2 my-4 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700">
+                            <button th:if="${modo == 'login'}" class="w-full text-white font-bold py-2 my-4 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700">
                                 Iniciar sesión
+                            </button>
+                            <button th:if="${modo == 'register'}" class="w-full text-white font-bold py-2 my-4 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700">
+                                Registrarse
                             </button>
                             <div class="h-[1px] bg-gray-300 w-full"></div>
                             
                         </form>
-                        <div class="text-center py-5">
-                            <a class="small" href="register.html">¿No tienes cuenta? Regístrate!</a>
+                        <div th:if="${modo == 'login'}" class="text-center py-5">
+                            ¿No tienes cuenta? <a class="small" th:href="@{/register}"> Regístrate!</a>
+                        </div>
+                        <div th:if="${modo == 'register'}" class="text-center py-5">
+                            ¿Ya tienes una cuenta? <a class="text-blue-600" th:href="@{/login}"> Inicia Sesion!</a>
                         </div>
                     </div>
                 </div>
