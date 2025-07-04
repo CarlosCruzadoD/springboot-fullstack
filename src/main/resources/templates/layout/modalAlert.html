@@ -1,0 +1,15 @@
+ <div th:fragment="modalAlert(text)" class="modalAlert hidden absolute w-screen h-screen bg-[#08030399] z-50 justify-center items-center p-3">
+    <div class="bg-white w-full max-w-[400px] flex flex-col py-10 px-5 rounded-2xl justify-center items-start  ">
+        <span class="mb-3" th:text="${text}">Seguro que desea eliminar</span>
+        <div class="flex justify-end w-full gap-2">
+            <button class="btnCancelar text-sm cursor-pointer rounded-2xl bg-transparent border border-neutral-400 hover:bg-neutral-200 px-5 py-2 text-neutral-900">
+                Cancelar
+            </button>
+            <button class="btnConfirm text-sm cursor-pointer rounded-2xl bg-blue-600 hover:bg-blue-400 px-5 py-2 text-white">
+                Confirmar
+            </button>
+        </div>
+    </div>
+</div>
+
+

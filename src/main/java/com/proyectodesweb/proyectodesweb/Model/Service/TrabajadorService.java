@@ -18,6 +18,7 @@ public class TrabajadorService implements ITrabajadorService {
     @Override
     public List<Trabajador> cargarTrabajadores() {
         return (List<Trabajador>)trabajadorDAO.findAll();
+
     }
 
     @Override

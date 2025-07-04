@@ -1,83 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head th:replace="~{layout/fragmento :: cabecera}"></head>
-
-<body id="page-top">
-
-    <!-- Page Wrapper -->
-    <div id="wrapper">
-
-        <!-- Sidebar -->
-        <ul th:replace="~{layout/fragmento :: sidebar}"></ul>
-        <!-- End of Sidebar -->
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
-            <div id="content">
-
-                <!-- Topbar -->
-                <nav th:replace="~{layout/fragmento :: navbar}"></nav>
-                <!-- End of Topbar -->
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-
-                    <!-- Page Heading -->
-                    <h1 class="h3 mb-2 text-gray-800">Trabajadores</h1>
-                    <div th:if="${mensaje != null}" class="alert alert-success alert-dismissible fade show" role="alert">
-                        <strong>Mensaje!</strong> <span th:text="${mensaje}"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Agregar Trabajador</h6>
+<style>
+    .add-card{
+        max-height: 0;
+        opacity: 0;
+        transition: 700ms max-height 100ms,
+        700ms opacity 100ms;
+    }
+    .add-card-open{
+        max-height:1000px;
+        opacity: 1;
+    }
+</style>
+<body>
+    <div class="flex">
+        <div th:replace="~{layout/modalAlert :: modalAlert('Seguro que volver inactivo al Cliente seleccionado?')}"></div>
+        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
+        <main class= "w-full overflow-y-auto h-screen">
+            <div class="">
+                <header th:replace="~{layout/fragmento :: navbar(Trabajador)}"></header>
+                <div class="p-4">
+                    <div th:replace="~{layout/fragmento :: mainHeader(Mensaje)}"></div>
+                    <div class="add-card bg-white border border-neutral-200 shadow-lg mb-4 rounded-2xl p-2 transition-all overflow-hidden">
+                        <div class="p-3">
+                            <h6 class="font-bold text-2xl text-center">Agregar Trabajador</h6>
                         </div>
-                        <div class="card-body">
-                            <form th:action="@{/trabajador/guardar}" th:object="${trabajador}" class="user needs-validation" method="post" novalidate>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{nombre}" type="text" class="form-control form-control-user" placeholder="Ingrese Nombres" required />
+                        <div class="bg-neutral-300e rounded-xl">
+                            <form th:action="@{/trabajador/guardar}" th:object="${trabajador}" class="user flex flex-col gap-2 p-3 needs-validation" method="post" novalidate>
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{nombre}" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Nombres" required />
                                     </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{apellidos}" type="text" class="form-control form-control-user" placeholder="Ingrese Apellidos" required>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{dni}" maxlength="8" pattern="^\d{8,9}$" type="text" class="form-control form-control-user" placeholder="Ingrese DNI" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{email}" type="email" class="form-control form-control-user" placeholder="Ingrese Email" required>
+                                    <div class="flex-1">
+                                        <input th:field="*{apellidos}" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Apellidos" required>
                                     </div>
                                 </div>
 
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{contrasena}" type="password" class="form-control form-control-user" placeholder="Ingrese Contraeña" required>
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{dni}" maxlength="8" pattern="^\d{8,9}$" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese DNI" required>
                                     </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input type="password" class="form-control form-control-user" placeholder="Confirmar Contraseña">
+                                    <div class="flex-1">
+                                        <input th:field="*{email}" type="email" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Email" required>
                                     </div>
                                 </div>
 
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{telefono}" maxlength="9" type="text" class="form-control form-control-user" placeholder="Ingrese Telefono" required>
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{contrasena}" type="password" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Contraeña" required>
                                     </div>
-                                    <div class="col-md-6 mb-3">
-                                        <select th:field="*{rol}" class="form-control mt-2" required>
+                                    <div class="flex-1">
+                                        <input type="password" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Confirmar Contraseña">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{telefono}" maxlength="9" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Telefono" required>
+                                    </div>
+                                    <div class="flex-1">
+                                        <select th:field="*{rol}" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" required>
                                             <option value="">Seleccione Rol</option>
                                             <option value="admin" >Administrador</option>
                                             <option value="trabajador" >Trabajador</option>
                                         </select>
                                     </div>
                                 </div>
-                                <div class="row mt-3">
-                                    <div class="col-12">
-                                        <button type="submit" class="btn btn-outline-success"><i class="fa-solid fa-plus"></i> CREAR TRABAJADOR</button>
+                                <div class="mt-3">
+                                    <div class="flex justify-center">
+                                        <button type="submit" class="py-3 px-10 bg-blue-600 hover:bg-blue-500 cursor-pointer rounded-full text-white ">
+                                            <i class="fa-solid fa-plus"></i> 
+                                            CREAR TRABAJADOR
+                                        </button>
                                     </div>
                                 </div>
                                 
@@ -85,52 +80,47 @@
                         </div>
                     </div>
 
-                    <!-- DataTales Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Lista de Trabajadores</h6>
+                    <div class="">
+                        <div class="p-3">
+                            <h6 class="font-bold text-2xl">Lista de Trabajadores</h6>
                         </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <div class="bg-white border-2 border-neutral-200     mb-4 rounded-2xl p-2">
+                            <div>
+                                <table width="100%">
                                     <thead>
-                                        <tr>
-                                            <th>Nombre</th>
-                                            <th>Apellidos</th>
-                                            <th>Email</th>
-                                            <th>DNI</th>
-                                            <th>Telefono</th>
-                                            <th>Rol</th>
-                                            <th>Estado</th>
-                                            <th>Acciones</th>
+                                        <tr class="w-full flex border-b border-neutral-400 p-2">
+                                            <th class="flex-1">Nombre</th>
+                                            <th class="flex-1">Apellidos</th>
+                                            <th class="flex-1">Email</th>
+                                            <th class="flex-1">DNI</th>
+                                            <th class="flex-1">Telefono</th>
+                                            <th class="flex-1">Rol</th>
+                                            <th class="flex-1">Estado</th>
+                                            <th class="flex-1">Acciones</th>
                                         </tr>
                                     </thead>
-                                    <tfoot>
-                                        <tr>
-                                            <th>Nombre</th>
-                                            <th>Apellidos</th>
-                                            <th>Email</th>
-                                            <th>DNI</th>
-                                            <th>Telefono</th>
-                                            <th>Rol</th>
-                                            <th>Estado</th>
-                                            <th>Acciones</th>
-                                        </tr>
-                                    </tfoot>
-                                    <tbody>
-                                        <tr th:each="item: ${listaTrabajadores}">
-                                        <td th:text="${item.nombre}"></td>
-                                        <td th:text="${item.apellidos}"></td>
-                                        <td th:text="${item.email}"></td>
-                                        <td th:text="${item.dni}"></td>
-                                        <td th:text="${item.telefono}"></td>
-                                        <td th:text="${item.rol}"></td>
-                                        <td th:text="${item.estado}"></td>
-                                        <td>
-                                            <button type="button" class="btn btn-outline-primary"><i class="fa-solid fa-pen-to-square"></i></button>
-                                            |
-                                            <button type="button" class="btn btn-outline-danger"><i class="fa-solid fa-trash-can"></i></button>
-                                        </td>
+                                    <tbody class="text-center flex flex-col gap-4 mt-3"> 
+                                        <tr th:each="item: ${listaTrabajadores}" 
+                                        class="flex border-b border-neutral-400 p-2"
+                                        th:classappend=" ${item.estado} == 'activo' ? '':'text-neutral-400'" 
+                                        >
+                                            <td class="flex-1" th:text="${item.nombre}"></td>
+                                            <td class="flex-1" th:text="${item.apellidos}"></td>
+                                            <td class="flex-1" th:text="${item.email}"></td>
+                                            <td class="flex-1" th:text="${item.dni}"></td>
+                                            <td class="flex-1" th:text="${item.telefono}"></td>
+                                            <td class="flex-1" th:text="${item.rol}"></td>
+                                            <td class="flex-1" >
+                                                <span class="p-2 text-xs border border-neutral-300 rounded-2xl" th:text="${item.estado}"></span>
+                                            </td>
+                                            <td class="flex-1 flex justify-center">
+                                                <button type="button" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </button>
+                                                <button type="button" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -139,42 +129,27 @@
                     </div>
 
                 </div>
-                <!-- /.container-fluid -->
-
-            </div>
-            <!-- End of Main Content -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
-                </div>
             </div>
         </div>
     </div>
-
     <div th:replace="~{layout/fragmento :: librerias}" ></div>
+    <script>
+        var addCard = document.querySelector(".add-card");
+        var addButton = document.querySelector(".add-button");
+        addButton.addEventListener('click', ()=>{
+            addCard.classList.toggle("add-card-open");
+        });
+        var btnCancelar = document.querySelector('.btnCancelar');
+        var btnDelete = document.querySelectorAll('.btnDelete');
+        var modal = document.querySelector('.modalAlert');
+        function showModal(){
+            modal.classList.toggle('hidden')
+            modal.classList.toggle('flex')
+        }
+        btnCancelar.addEventListener('click',showModal)
+        btnDelete.forEach((btn)=>{
+            btn.addEventListener('click',showModal)
+        })
+    </script>
 </body>
 </html>

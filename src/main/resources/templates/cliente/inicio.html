@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="~{layout/fragmento :: cabecera}"></head>
+<style>
+    .add-card{
+        max-height: 0;
+        opacity: 0;
+        transition: 700ms max-height 100ms,
+        700ms opacity 100ms;
+    }
+    .add-card-open{
+        max-height:1000px;
+        opacity: 1;
+    }
+</style>
+<body>
+    <div class="flex">
+        <div th:replace="~{layout/modalAlert :: modalAlert('Seguro que volver inactivo al Cliente seleccionado?')}"></div>
+        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
+        <main class= "w-full overflow-y-auto h-screen">
+            <div class="">
+                <header th:replace="~{layout/fragmento :: navbar(Trabajador)}"></header>
+                <div class="p-4">
+                    <div th:replace="~{layout/fragmento :: mainHeader(${mensaje})}"></div>
+                    <div class="add-card bg-white border border-neutral-200 shadow-lg mb-4 rounded-2xl p-2 transition-all overflow-hidden">
+                        <div class="p-3">
+                            <h6 class="font-bold text-2xl text-center">Agregar Trabajador</h6>
+                        </div>
+                        <div class="rounded-xl">
+                            <form th:action="@{/cliente/guardar}" th:object="${cliente}" class="flex flex-col gap-2 p-3 needs-validation" method="post" novalidate>
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{nombre}" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Nombres" required />
+                                    </div>
+                                    <div class="flex-1">
+                                        <input th:field="*{apellidos}" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Apellidos" required>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{dni}" maxlength="8" pattern="^\d{8,9}$" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese DNI" required>
+                                    </div>
+                                    <div class="flex-1">
+                                        <input th:field="*{direccion}" type="text" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Direccion" required>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col gap-2 md:flex-row">
+                                    <div class="flex-1">
+                                        <input th:field="*{telefono}" type="password" class="border border-neutral-400 rounded-2xl p-3 w-full h-full" placeholder="Ingrese Telefono" required>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <div class="flex justify-center">
+                                        <button type="submit" class="py-3 px-10 bg-blue-600 hover:bg-blue-500 cursor-pointer rounded-full text-white ">
+                                            <i class="fa-solid fa-plus"></i> 
+                                            CREAR Cliente
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="">
+                        <div class="p-3">
+                            <h6 class="font-bold text-2xl">Lista de Clientes</h6>
+                        </div>
+                        <div class="bg-white border-2 border-neutral-200     mb-4 rounded-2xl p-2">
+                            <div>
+                                <table width="100%">
+                                    <thead>
+                                        <tr class="w-full flex border-b border-neutral-400 p-2">
+                                            <th class="flex-1">Nombre</th>
+                                            <th class="flex-1">Apellidos</th>
+                                            <th class="flex-1">DNI</th>
+                                            <th class="flex-1">Telefono</th>
+                                            <th class="flex-1">Direccion</th>
+                                            <th class="flex-1">Estado</th>
+                                            <th class="flex-1">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center flex flex-col gap-4 mt-3"> 
+                                        <tr th:each="item: ${listaClientes}" 
+                                        class="flex border-b border-neutral-400 p-2"
+                                        th:classappend=" ${item.estado} == 'activo' ? '':'text-neutral-400'" 
+                                        >
+                                            <td class="flex-1" th:text="${item.nombre}"></td>
+                                            <td class="flex-1" th:text="${item.apellidos}"></td>
+                                            <td class="flex-1" th:text="${item.dni}"></td>
+                                            <td class="flex-1" th:text="${item.telefono}"></td>
+                                            <td class="flex-1" th:text="${item.direccion}"></td>
+                                            <td class="flex-1" >
+                                                <span class="p-2 text-xs border border-neutral-300 rounded-2xl" th:text="${item.estado}"></span>
+                                            </td>
+                                            <td class="flex-1 flex justify-center">
+                                                <a th:href="@{/cliente/editar/{id}(id=${item.id_cliente})}" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+												</a>
+                                                <button th:data-id="${item.id_cliente}" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-trash-can"></i>
+												</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div th:replace="~{layout/fragmento :: librerias}" ></div>
+    <script>
+        var addCard = document.querySelector(".add-card");
+        var addButton = document.querySelector(".add-button");
+        addButton.addEventListener('click', ()=>{
+            addCard.classList.toggle("add-card-open");
+        });
+        //=================================
+        
+        function showModal(){
+            modal.classList.toggle('hidden')
+            modal.classList.toggle('flex')
+        }
+        var btnCancelar = document.querySelector('.btnCancelar');
+        var btnConfirmar = document.querySelector('.btnConfirm');
+        var btnDelete = document.querySelectorAll('.btnDelete');
+        var modal = document.querySelector('.modalAlert');
+        let id;
+
+        btnCancelar.addEventListener('click',showModal)
+
+        btnDelete.forEach((btn)=>{
+            btn.addEventListener('click',()=>{
+                id = btn.getAttribute('data-id');
+                showModal();
+            })
+        })
+        btnConfirmar.addEventListener('click',()=>{
+            if(id){
+                window.location.href = `/cliente/eliminar/${id}`
+            }
+        })
+    </script>
+</body>
+</html>
