@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Cliente;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Service.IClienteService;
 
 
@@ -31,15 +32,17 @@ public class ClienteController {
 
     @PostMapping("/guardar")
     public String guardar(Cliente cliente, RedirectAttributes flash) {
-        String mensaje = clienteService.guardarCliente(cliente);
-        flash.addFlashAttribute("mensaje",mensaje);
+        MensajeRespuesta mensaje = clienteService.guardarCliente(cliente);
+        flash.addFlashAttribute("mensaje",mensaje.getMensaje());
+        flash.addFlashAttribute("tipo",mensaje.getTipo());
         return "redirect:/cliente/";
     }
 
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id, RedirectAttributes flash){
-        String respuesta = clienteService.eliminarCliente(id);
-        flash.addFlashAttribute("respuesta",respuesta);
+        MensajeRespuesta respuesta = clienteService.eliminarCliente(id);
+        flash.addFlashAttribute("mensaje",respuesta.getMensaje());
+        flash.addFlashAttribute("tipo",respuesta.getTipo());
         return "redirect:/cliente/";
     }
 
@@ -47,7 +50,8 @@ public class ClienteController {
     public String editarCliente(@PathVariable("id") Long id, Model model) {
         Cliente cliente = clienteService.buscarCliente(id);
         model.addAttribute("cliente", cliente);
-        return "cliente/editar";
+        model.addAttribute("listaClientes", clienteService.cargarClientes());
+        return "cliente/inicio";
     }
 
 }

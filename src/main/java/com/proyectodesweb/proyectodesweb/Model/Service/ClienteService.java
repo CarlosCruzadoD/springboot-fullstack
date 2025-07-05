@@ -7,13 +7,12 @@ import org.springframework.stereotype.Service;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.IClienteDAO;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Cliente;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 
 @Service
 public class ClienteService implements IClienteService{
     @Autowired
     private IClienteDAO clienteDAO;
-
-
 
     @Override
     public List<Cliente> cargarClientes() {
@@ -21,12 +20,20 @@ public class ClienteService implements IClienteService{
     }
 
     @Override
-    public String guardarCliente(Cliente cliente) {
+    public MensajeRespuesta guardarCliente(Cliente cliente) {
         try{
-            clienteDAO.save(cliente);
-            return "Cliente registrado correctamente";
+            if(cliente.getEstado() == "" || cliente.getEstado() == null){
+                cliente.setEstado("activo");
+            }
+            if(cliente.getId_cliente() == null){
+                clienteDAO.save(cliente);
+                return new MensajeRespuesta("success", "Cliente registrado correctamente");
+            }else{
+                clienteDAO.save(cliente);
+                return new MensajeRespuesta("edit", "Trabajador editado correctamente");
+            }
         }catch(Exception e){
-            return "Error: " + e.getMessage();
+            return new MensajeRespuesta("Error", e.getMessage());
         }
     }
 
@@ -36,9 +43,12 @@ public class ClienteService implements IClienteService{
     }
 
     @Override
-    public String eliminarCliente(Long id) {
-        clienteDAO.deleteById(id);
-        return "Se elimino el cliente";
+    public MensajeRespuesta eliminarCliente(Long id) {
+        try{
+            clienteDAO.deleteById(id);
+            return new MensajeRespuesta("deleted", "Se elimino el cliente con exito");
+        }catch(Exception e){
+            return new MensajeRespuesta("Error", e.getMessage());
+        }
     }
-
 }

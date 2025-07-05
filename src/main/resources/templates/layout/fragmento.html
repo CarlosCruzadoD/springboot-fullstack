@@ -46,30 +46,27 @@
                         </a>
                     </li>
                     <li class="hover:bg-neutral-200 rounded-4xl px-4 py-[10px]">
-                        <a th:href="@{/trabajador/}" class=" flex gap-2 items-center">
+                        <a th:href="@{/trabajador/}" class=" flex gap-2 items-center text-neutral-600">
                             <i class="fa-solid fa-users-gear"></i>
                             <span>Trabajadores</span>
                         </a>
                     </li>
-
-                    <!-- Nav Item - Utilities Collapse Menu -->
                     <li class="hover:bg-neutral-200 rounded-4xl px-4 py-[10px]">
-                        <a th:href="@{/cliente/}" class=" flex gap-2 items-center">
-                            <i class="fas fa-fw fa-wrench"></i>
+                        <a th:href="@{/cliente/}" class=" flex gap-2 items-center text-neutral-600">
+                            <i class="fa-solid fa-users"></i>
                             <span>Clientes</span>
                         </a>
                     </li>
-                    <!-- Nav Item - Pages Collapse Menu -->
                     <li class="hover:bg-neutral-200 rounded-4xl px-4 py-[10px]">
-                        <a class=" flex gap-2 items-center">
-                            <i class="fas fa-fw fa-folder"></i>
+                        <a class=" flex gap-2 items-center text-neutral-600">
+                            <i class="fa-solid fa-book"></i>
                             <span>Libros</span>
                         </a>
                     </li>
 
                     <li class="hover:bg-neutral-200 rounded-4xl px-4 py-[10px]">
-                        <a class="flex gap-2 items-center">
-                            <i class="fas fa-fw fa-chart-area"></i>
+                        <a class="flex gap-2 items-center text-neutral-600">
+                            <i class="fa-solid fa-dollar-sign"></i>
                             <span>Prestamos</span></a>
                     </li>
                 </ul>
@@ -112,19 +109,16 @@
                         </div>
                     </div>
                 </header>
-                <div th:fragment="mainHeader(text)" class=" py-3 flex justify-end gap-2">
-                    <div th:if="${text != null}" class=" bg-neutral-300 flex-1 py-2 px-5 rounded-2xl flex justify-between items-center     " role="alert">
-                        <div>
-                            <strong>Mensaje!</strong> <span th:text="${text}"></span>
-                        </div>
-                        <button type="button" class="btnMessageClose hover:bg-white rounded-3xl px-3 py-1 cursor-pointer ">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
+                <div th:fragment="mainHeader(boton, titulo, desc)" class=" py-3 flex justify-between gap-2">
+                    
+                    <div class="flex flex-col">
+                        <h2 class="text-2xl font-semibold" th:text="${titulo}">Gestión de Trabajadores</h2>
+                        <p class="text-muted-foreground" th:text="${desc}">Administra el personal de la biblioteca</p>
                     </div>
-                    <div class="hidden md:flex gap-2">
-                        <button class="add-button cursor-pointer rounded-2xl bg-neutral-900 hover:bg-neutral-700 px-10 py-2 text-white">
-                            <i class="fa-solid fa-plus"></i>
-                            Agregar
+                    <div class="hidden md:flex gap-2 items-center">
+                        <button class="add-button cursor-pointer h-auto rounded-2xl bg-neutral-900 hover:bg-neutral-700 px-10 py-2 text-white flex items-center gap-2">
+                            <i class="fa-solid fa-plus fa-xs"></i>
+                            <span th:text="${boton}">Agregar</span>
                         </button>
                     </div>
                 </div>
@@ -170,6 +164,24 @@
         <script th:src="@{/assests/datatables/datatables.min.js}"></script>
         <script th:src="@{/assests/datatables/jquery.dataTables.min.js}"></script>
         <script th:src="@{/assests/datatables/dataTables.bootstrap4.min.js}"></script>
+        <script>
+            var addCard = document.querySelector(".add-card");
+            var addButton = document.querySelector(".add-button");
+            var addButtonCancelar = document.querySelector(".btnCloseModalAdd");
+            var addModal = document.querySelector(".add-modal");
+            addButton.addEventListener('click', ()=>{
+                addModal.classList.add('add-modal-open');
+            });
+            if (addButtonCancelar) {
+                addButtonCancelar.addEventListener('click', ()=>{
+                    console.log('aaa')
+                    addModal.classList.remove('add-modal-open');
+                });
+            }
+            
+            //=================================
+            
+        </script>
     </div>
 
 </body>

@@ -12,4 +12,18 @@
     </div>
 </div>
 
+<div th:fragment="modalMessage(text, type)" th:if="${text != null}" class=" flex-1 py-2 px-5 rounded-2xl flex justify-between items-center " 
+    th:classappend="
+        ${type} == 'success' ? 'bg-green-200 text-green-700' : 
+        (${type} == 'error' ? 'bg-red-200 text-red-700': 
+        (${type} == 'edit' ?  'bg-blue-200 text-blue-700': 'bg-amber-200 text-amber-700'))">
+    <div>
+        <strong>Mensaje!</strong> <span th:text="${text}"></span>
+    </div>
+    <button type="button" class="btnMessageClose hover:bg-white rounded-3xl px-3 py-1 cursor-pointer ">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+</div>
+
+
 

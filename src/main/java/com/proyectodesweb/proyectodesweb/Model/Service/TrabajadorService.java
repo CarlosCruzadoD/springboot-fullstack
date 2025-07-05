@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.ITrabajadorDAO;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Trabajador;
 
 @Service
@@ -22,12 +23,20 @@ public class TrabajadorService implements ITrabajadorService {
     }
 
     @Override
-    public String guardarTrabajador(Trabajador trabajador) {
+    public MensajeRespuesta guardarTrabajador(Trabajador trabajador) {
         try{
-            trabajadorDAO.save(trabajador);
-            return "Trabajador registrado correctamente";
+            if(trabajador.getEstado() == "" || trabajador.getEstado() == null){
+                trabajador.setEstado("activo");
+            }
+            if(trabajador.getId_trabajador() == null){
+                trabajadorDAO.save(trabajador);
+                return new MensajeRespuesta("success", "Trabajador guardado correctamente");
+            }else{
+                trabajadorDAO.save(trabajador);
+                return new MensajeRespuesta("edit", "Trabajador editado correctamente");
+            }
         }catch(Exception e){
-            return "Error: " + e.getMessage();
+            return new MensajeRespuesta("Error", e.getMessage());
         }
     }
 
@@ -37,9 +46,13 @@ public class TrabajadorService implements ITrabajadorService {
     }
 
     @Override
-    public String eliminarTrabajador(Long id) {
-        trabajadorDAO.deleteById(id);
-        return "Se elimino el trabajador";
+    public MensajeRespuesta eliminarTrabajador(Long id) {
+        try{
+            trabajadorDAO.deleteById(id);
+            return new MensajeRespuesta("deleted", "El trabajador se elimino correctamente");
+        }catch(Exception e){
+            return new MensajeRespuesta("Error", e.getMessage());
+        }
     }
 
 }
