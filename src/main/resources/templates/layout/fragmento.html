@@ -18,10 +18,9 @@
     <!--<link th:href="@{/assests/datatables/datatables.min.css}" rel="stylesheet">
     <link th:href="@{/assests/datatables/dataTables.bootstrap4.min.css}" rel="stylesheet">-->
 </head>
-
 <body id="page-top">
     <div class="flex">
-        <aside th:fragment="sidebar" class="border-r border-neutral-300 h-screen">
+        <aside th:fragment="sidebar" class="aside border-r border-neutral-300 h-screen">
             <div class="flex h-full flex-col">
                 <div class="flex p-6 items-center justify-start">
                     <div class="py-2 px-3 rounded mr-2">
@@ -78,7 +77,7 @@
                                 <span>Usuario</span>
                             </div>
                         </button>
-                        <button class="flex w-full justify-between items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium hover:bg-muted">
+                        <button class="flex w-full justify-between hover:bg-neutral-200 cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium hover:bg-muted">
                             <span>Cerrar Sesion</span>
                             <i class="fa-solid fa-right-from-bracket"></i>
                         </button>
@@ -88,16 +87,16 @@
         </aside>
         <main class="w-full">
             <div>
-                <header th:fragment="navbar(titulo)" class="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-neutral-300 bg-background/95 px-4 backdrop-blur">
+                <header th:fragment="navbar(titulo)" class="sticky top-0 z-10 flex h-16 items-center gap-3 border-b border-neutral-300 bg-background/95 px-7 backdrop-blur">
                     <button class="md:hidden" >
                         menu
                     </button>
-                    <button class="hidden md:flex">
+                    <button class="btnHideAside hidden md:flex cursor-pointer hover:bg-neutral-200 p-2 rounded-lg">
                         <i class="fa-solid fa-table-columns"></i>
                     </button>
                     <div class="flex flex-1 items-center justify-between">
-                        <h2 class="text-xl font-semibold" th:text="${titulo}">>Libreria Virtual</h1>
-                        <div class="flex items-center gap-4 bg-amber-300">
+                        <h2 class="text-xl font-semibold" th:text="${titulo}">>Libreria Virtual</h2>
+                        <div class="flex items-center gap-4 ">
                             <div>
                                 <button class="rounded-2xl">
                                     <i class="fa-solid fa-bell"></i>
@@ -128,7 +127,7 @@
             <footer class="sticky-footer bg-white">
                 <div class="container my-auto">
                     <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Your Website 2021</span>
+                        <span>Copyright &copy; Soluciones Web UPN 2025</span>
                     </div>
                 </div>
             </footer>
@@ -169,18 +168,25 @@
             var addButton = document.querySelector(".add-button");
             var addButtonCancelar = document.querySelector(".btnCloseModalAdd");
             var addModal = document.querySelector(".add-modal");
-            addButton.addEventListener('click', ()=>{
-                addModal.classList.add('add-modal-open');
-            });
+            if(addButton){
+                addButton.addEventListener('click', ()=>{
+                    addModal.classList.add('add-modal-open');
+                });
+            }
+            
             if (addButtonCancelar) {
                 addButtonCancelar.addEventListener('click', ()=>{
                     console.log('aaa')
                     addModal.classList.remove('add-modal-open');
                 });
             }
-            
             //=================================
-            
+            var btnAside = document.querySelector('.btnHideAside');
+            var aside = document.querySelector('.aside');
+            btnAside.addEventListener('click', ()=>{
+                aside.classList.toggle('max-w-0');
+                aside.classList.toggle('overflow-hidden');
+            })
         </script>
     </div>
 

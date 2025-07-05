@@ -200,60 +200,6 @@
                             </table>
                         </div>
                     </div>
-
-                    <!-- <div class="">
-                        <div class="p-3">
-                            <h6 class="font-bold text-2xl">Lista de Trabajadores</h6>
-                        </div>
-                        <div class="bg-white border-2 border-neutral-200     mb-4 rounded-2xl p-2">
-                            <div>
-                                <table width="100%">
-                                    <thead>
-                                        <tr class="w-full flex border-b border-neutral-400 p-2">
-                                            <th class="flex-1">Nombre</th>
-                                            <th class="flex-1">Apellidos</th>
-                                            <th class="flex-1">Email</th>
-                                            <th class="flex-1">DNI</th>
-                                            <th class="flex-1">Telefono</th>
-                                            <th class="flex-1">Rol</th>
-                                            <th class="flex-1">Estado</th>
-                                            <th class="flex-1">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="text-center flex flex-col gap-4 mt-3"> 
-                                        <tr th:each="item: ${listaTrabajadores}" 
-                                        class="flex border-b border-neutral-400 p-2"
-                                        th:classappend=" ${item.estado} == 'activo' ? '':'text-neutral-400'" 
-                                        >
-                                            <td class="flex-1" th:text="${item.nombre}"></td>
-                                            <td class="flex-1" th:text="${item.apellidos}"></td>
-                                            <td class="flex-1" th:text="${item.email}"></td>
-                                            <td class="flex-1" th:text="${item.dni}"></td>
-                                            <td class="flex-1" th:text="${item.telefono}"></td>
-                                            <td class="flex-1" th:text="${item.rol}"></td>
-                                            <td class="flex-1" >
-                                                <span class="p-2 text-xs border border-neutral-300 rounded-2xl" th:text="${item.estado}"></span>
-                                            </td>
-                                            <td class="flex-1 flex justify-center">
-                                                <button type="button" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
-                                                    <i class="fa-solid fa-pen-to-square"></i>
-                                                </button>
-                                                <button type="button" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
-                                                    <i class="fa-solid fa-trash-can"></i>
-                                                </button>
-                                            </td>
-                                        </tr>
-                                        <tr th:if="${listaTrabajadores.isEmpty()}" class=" flex justify-center">
-                                            <td class="px-6 py-4 text-center text-gray-500">
-                                                No hay Trabajadores registrados
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div> -->
-
                 </div>
             </div>
         </main>
