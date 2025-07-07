@@ -27,10 +27,10 @@ public String guardarLibro(Libro libro) {
             return "Error: La categoría no existe";
         }
 
-        // 🔧 Asigna la categoría real al libro (evita error de Hibernate)
+        //Asigna la categoría real al libro 
         libro.setCategoria(categoriaBD);
 
-        // 💾 Guarda el libro
+        //Guarda el libro
         libroDAO.save(libro);
 
         if (libro.getId() == null) {
