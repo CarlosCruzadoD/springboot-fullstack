@@ -21,7 +21,7 @@ public class CategoriaController {
 
     public String inicio(Model model){
         Categoria categoria = new Categoria();
-        model.addAttribute(categoria);
+        model.addAttribute("categoria",new Categoria());
         model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
         return "categorias/inicio";
     }
