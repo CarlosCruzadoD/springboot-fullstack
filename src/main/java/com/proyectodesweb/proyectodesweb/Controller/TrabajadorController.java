@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Trabajador;
@@ -36,5 +37,20 @@ public class TrabajadorController {
         return "redirect:/trabajador/";
     }
 
+    @GetMapping("/editar/{id}")
+    public String editar(@PathVariable("id") Long id, Model model){
+        Trabajador trabajador = trabajadorService.buscarTrabajador(id);
+        model.addAttribute("listaTrabajadores", trabajadorService.cargarTrabajadores());
+        model.addAttribute(trabajador);
+        return "trabajador/inicio";
+    }
+
+    @GetMapping("/eliminar/{id}")
+    public String eliminar(@PathVariable("id") Long id, RedirectAttributes flash){
+        MensajeRespuesta rpta = trabajadorService.eliminarTrabajador(id);
+        flash.addFlashAttribute("mensaje",rpta.getMensaje());
+        flash.addFlashAttribute("tipo",rpta.getTipo());
+        return "redirect:/trabajador/";
+    }
 
 }

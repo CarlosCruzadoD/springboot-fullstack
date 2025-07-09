@@ -22,7 +22,7 @@
         <div class="add-modal absolute h-full w-full justify-center items-center bg-[#0000008c] z-50"
          th:classappend="${categoria.id} != null ? '!flex':''">
             <div class="add-card bg-white sm:max-w-[700px] rounded-xl p-5 shadow-lg border border-neutral-200">
-                <div th:if="${categoria.id != null}" class="p-3">
+                <div class="p-3">
                     <h3 
                         th:text="${categoria.id != null ? 'Editar Categoría' : 'Agregar Nueva Categoría'}"
                         class="text-2xl font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
@@ -92,17 +92,20 @@
                             <table class="w-full">
                                 <thead class="bg-[#fcfcfc]">
                                     <tr>
-                                        <th class="text-left p-4 font-medium">Nombre</th>
+                                        <th class="text-left py-4 px-5 font-medium">Nombre</th>
                                         <th class="text-left p-4 font-medium">Descripción</th>
-                                        <th class="text-center p-4 font-medium">Acciones</th>
+                                        <th class="text-end p-4 font-medium">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-neutral-300">
                                     <tr th:each="item : ${listaCategorias}" class="hover:bg-neutral-50">
-                                        <td class="p-4" th:text="${item.nombre}">Nombre</td>
+                                        <td class="p-5 flex flex-col" >
+                                            <span class="font-bold" th:text="${item.nombre}">Nombre</span>
+                                            <span class="text-neutral-500" th:text="'ID: '+${item.id}">ID: </span>
+                                        </td>
                                         <td class="p-4" th:text="${item.descripcion}">Descripción</td>
                                         <td class="p-4">
-                                            <div class="flex gap-2 justify-center">
+                                            <div class="flex gap-2 justify-end">
                                                 <a th:href="@{/categorias/editar/{id}(id=${item.id})}" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
                                                     <i class="fa-solid fa-pen-to-square"></i>
                                                 </a>
@@ -112,8 +115,8 @@
                                             </div>
                                         </td>
                                     </tr>
-                                    <tr th:if="${listaCategorias.isEmpty()}" class="bg-amber-200 flex justify-center">
-                                        <td class="px-6 py-4 text-center text-gray-500" colspan="3">
+                                    <tr th:if="${listaCategorias.isEmpty()}">
+                                        <td colspan="3" class="px-6 py-5 text-center text-gray-500">
                                             No hay categorías registradas.
                                         </td>
                                     </tr>

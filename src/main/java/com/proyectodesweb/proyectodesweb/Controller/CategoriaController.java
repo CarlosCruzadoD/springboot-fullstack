@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Categoria;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.Cliente;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Service.ICategoriaService;
 @Controller
 @RequestMapping("/categorias")
@@ -20,27 +22,31 @@ public class CategoriaController {
     @GetMapping("/")
 
     public String inicio(Model model){
-        Categoria categoria = new Categoria();
+        // Categoria categoria = new Categoria();
         model.addAttribute("categoria",new Categoria());
         model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
         return "categorias/inicio";
     }
     @PostMapping("/guardar")
-
     public String guardar(Categoria categoria,RedirectAttributes flash){
-        String rpta=categoriaService.guardarCategoria(categoria);
-        flash.addAttribute("mensaje", rpta);
+        MensajeRespuesta rpta=categoriaService.guardarCategoria(categoria);
+        flash.addFlashAttribute("mensaje",rpta.getMensaje());
+        flash.addFlashAttribute("tipo",rpta.getTipo());
         return "redirect:/categorias/";
     }
     
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable("id")Long id,RedirectAttributes flash){
-        String rpta=categoriaService.eliminarCategoria(id);
-        flash.addFlashAttribute("mensaje", rpta);
+        MensajeRespuesta rpta=categoriaService.eliminarCategoria(id);
+        flash.addFlashAttribute("mensaje",rpta.getMensaje());
+        flash.addFlashAttribute("tipo",rpta.getTipo());
         return "redirect:/categorias/";
     }
-    
-   
-
-
+    @GetMapping("/editar/{id}")
+    public String editarCategoria(@PathVariable("id") Long id, Model model) {
+        Categoria categoria = categoriaService.buscarCategoria(id);
+        model.addAttribute("categoria", categoria);
+        model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
+        return "categorias/inicio";
+    }
 }

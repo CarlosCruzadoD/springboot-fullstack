@@ -8,6 +8,7 @@ import com.proyectodesweb.proyectodesweb.Model.Entidad.Categoria;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.ILibroDAO;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Libro;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 
 @Service
 public class LibroService implements ILibroService {
@@ -18,29 +19,25 @@ public class LibroService implements ILibroService {
     private ICategoriaService categoriaService;
 
     @Override
-public String guardarLibro(Libro libro) {
+public MensajeRespuesta guardarLibro(Libro libro) {
     try {
         Long idCategoria = libro.getCategoria().getId();
         var categoriaBD = categoriaService.buscarCategoria(idCategoria);
 
         if (categoriaBD == null) {
-            return "Error: La categoría no existe";
+            return new MensajeRespuesta("Error", "La categoría no existe");
         }
-
-        //Asigna la categoría real al libro 
         libro.setCategoria(categoriaBD);
-
-        //Guarda el libro
-        libroDAO.save(libro);
-
         if (libro.getId() == null) {
-            return "Se registró el libro exitosamente";
+            libroDAO.save(libro);
+            return new MensajeRespuesta("success", "Se registró el libro exitosamente");
         } else {
-            return "Se actualizo con exito";
+            libroDAO.save(libro);
+            return new MensajeRespuesta("edit", "Libro editado correctamente");
         }
 
     } catch (Exception e) {
-        return "Error: " + e.getMessage();
+        return new MensajeRespuesta("Error", e.getMessage());
     }
 }
 
@@ -68,9 +65,13 @@ public String guardarLibro(Libro libro) {
     }
 
     @Override
-    public String eliminarLibro(Long id) {
-        libroDAO.deleteById(id);
-        return "Se elimino el libro";
+    public MensajeRespuesta eliminarLibro(Long id) {
+        try{
+            libroDAO.deleteById(id);
+            return new MensajeRespuesta("deleted", "Se elimino el Libro con exito");
+        }catch(Exception e){
+         return new MensajeRespuesta("Error", e.getMessage());
+      }
     }
     
 

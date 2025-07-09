@@ -17,9 +17,9 @@ public class Categoria implements Serializable{
     @GeneratedValue(strategy =GenerationType.IDENTITY)
     @Column(name="id_Categoria")
     private Long id;
-    @Column(name="Nombre")
+    @Column(name="cg_name")
     private String nombre;
-    @Column(name="Descripcion")
+    @Column(name="cg_description")
     private String descripcion;
     public Long getId() {
         return id;
@@ -39,9 +39,4 @@ public class Categoria implements Serializable{
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
-    
-
-    
-
-
 }

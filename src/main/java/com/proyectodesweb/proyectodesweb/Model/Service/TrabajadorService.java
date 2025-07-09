@@ -1,5 +1,7 @@
 package com.proyectodesweb.proyectodesweb.Model.Service;
 
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +21,6 @@ public class TrabajadorService implements ITrabajadorService {
     @Override
     public List<Trabajador> cargarTrabajadores() {
         return (List<Trabajador>)trabajadorDAO.findAll();
-
     }
 
     @Override
@@ -27,6 +28,9 @@ public class TrabajadorService implements ITrabajadorService {
         try{
             if(trabajador.getEstado() == "" || trabajador.getEstado() == null){
                 trabajador.setEstado("activo");
+            }
+            if(trabajador.getFecha() == null){
+                trabajador.setFecha(LocalDateTime.now());
             }
             if(trabajador.getId_trabajador() == null){
                 trabajadorDAO.save(trabajador);

@@ -1,194 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
 <head th:replace="~{layout/fragmento :: cabecera}"></head>
+<style>
+    .add-card{
+       transform: scale(1);
+       transition:700ms transform 500ms,
+       700ms display 500ms;
+    }
+    .add-modal{
+        display: none;
+        transition: 700ms display 500ms;
+    }
+    .add-modal-open{
+        display: flex;
+        transition: 700ms display 500ms;
+    }
+</style>
+<body>
+    <div class="flex">
+        <div th:replace="~{layout/modalAlert :: modalAlert('Seguro quiere eliminar el libro seleccionado?')}"></div>
+        <div class="add-modal absolute h-full w-full justify-center items-center bg-[#0000008c] z-50"
+         th:classappend="${libro.id} != null ? '!flex':''">
+            <div class="add-card bg-white sm:max-w-[700px] rounded-xl p-5 shadow-lg border border-neutral-200">
+                <div class="p-3">
+                    <h3 th:text="${libro.id} != null ? 
+                        'Editar Libro':
+                        'Agregar Nuevo Libro'" class="text-2xl font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                    </h3>
+                    <p th:text="${libro.id} != null ? 
+                    'Edita los datos de un libro en el catálogo de la biblioteca.':
+                    'Registra un nuevo libro en el catálogo de la biblioteca.'">
+                    </p>
+                </div>
+                
+                <form th:action="@{/libro/guardar}" th:object="${libro}" class="flex flex-col gap-2 p-3 needs-validation" method="post" novalidate>
+                    <input  type="hidden" th:field="*{id}">
+                    <div class="flex flex-col gap-x-5 md:flex-row">
+                        <div class="flex-1 flex flex-col min-w-[300px]">
+                            <label for="name" class="font-medium p-2">Titulo</label>
+                            <input id="name" th:field="*{titulo}" required type="text" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Titulo" />
+                        </div>
+                        <div class="flex-1 flex flex-col min-w-[300px]">
+                            <label for="autor" class="font-medium p-2">Autor:</label>
+                            <input id="autor" th:field="*{autor}" type="text" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Autor" required>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-x-5 md:flex-row">
+                        <div class="flex-1 flex flex-col min-w-[300px]">
+                            <label for="editorial" class="font-medium p-2">Editorial:</label>
+                            <input id="editorial" th:field="*{editorial}"  pattern="^\d{8,9}$" type="text" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Editorial" required>
+                        </div>
+                        <div class="flex-1 flex flex-col min-w-[300px]">
+                            <label for="year" class="font-medium p-2">Año de Publicacion:</label>
+                            <input id="year" th:field="*{año}" type="number" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Año de Publicacion" required>
+                        </div>
+                    </div>
 
-<body id="page-top">
-
-    <!-- Page Wrapper -->
-    <div id="wrapper">
-
-        <!-- Sidebar -->
-        <ul th:replace="~{layout/fragmento :: sidebar}"></ul>
-        <!-- End of Sidebar -->
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
-            <div id="content">
-
-                <!-- Topbar -->
-                <nav th:replace="~{layout/fragmento :: navbar}"></nav>
-                <!-- End of Topbar -->
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-
-                    <!-- Page Heading -->
+                    <div class="flex flex-col gap-x-5 md:flex-row">
+                        <div class="flex flex-col min-w-[300px]">
+                            <label for="stock" class="font-medium p-2">Stock:</label>
+                            <input id="stock" th:field="*{stock}" maxlength="9" type="text" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Productos en almacen" required>
+                        </div>
+                        <div class="flex flex-col min-w-[300px]">
+                            <label for="price" class="font-medium p-2">Precio:</label>
+                            <input id="price" th:field="*{price}" maxlength="9" type="number" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Precio de prestamo" required>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-x-5 md:flex-row">
+                        <div class="flex flex-col min-w-[300px]">
+                            <label for="stock" class="font-medium p-2">Categoria:</label>
+                            <select th:field="*{categoria.id}" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" required >
+                                <option value="">Seleccione una categoria</option>
+                                <option th:each="item:${listaCategorias}" th:value="${item.id}" th:text="${item.nombre}"></option>
+                            </select>
+                            <!-- <input id="stock" th:field="*{stock}" maxlength="9" type="text"  placeholder="Productos en almacen" required> -->
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <div class="flex justify-end gap-4">
+                            <button type="button" 
+                                th:classappend="${libro.id} != null ? 'btnCloseModalEdit' : 'btnCloseModalAdd'"
+                                class="py-2 px-10 border border-neutral-300 hover:bg-neutral-100 cursor-pointer rounded-2xl text-neutral-400">
+                                Cancelar
+                            </button>
+                            <button 
+                            th:text="${libro.id} != null ? 'Editar':'Agregar'"
+                            type="submit" class="py-2 px-10 bg-gradient-to-r from-purple-600 to-blue-600 cursor-pointer rounded-2xl text-white ">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
                     
-                    <div th:if="${mensaje != null}" class="alert alert-success alert-dismissible fade show" role="alert">
-                        <strong>Mensaje!</strong> <span th:text="${mensaje}"></span>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"style="font-size: 2rem;">
-                            
-                        </button>
-                    </div>
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Registro de Libros</h6>
-                        </div>
-                        <div class="card-body">
-                            <form th:action="@{/libro/guardar}" th:object="${libro}" class="user needs-validation" method="post" novalidate>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                            <label>Categoria:</label>
-                                            <select th:field="*{categoria.id}" class="form-control" required >
-                                                <option value="">Seleccione una categoria</option>
-                                                <option th:each="item:${listaCategorias}" th:value="${item.id}" th:text="${item.nombre}"></option>
-                                            </select>
-                                            <div class="invalid-feedback">
-                                                Selecciona una categoria
-                                            </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{titulo}" type="text" class="form-control form-control-user" placeholder="Nombre de titulo" required />
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{autor}" type="text" class="form-control form-control-user" placeholder="Autor" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{editorial}" type="text" class="form-control form-control-user" placeholder="Editorial" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{año}" type="number" class="form-control form-control-user" placeholder="Año" required>
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <input th:field="*{stock}" type="number" class="form-control form-control-user" placeholder="Stock" required>
-                                    </div>
-                                    
-                                </div>
-
-                                
-
-                                
-                                <div class="row mt-3">
-                                    <div class="col-12">
-                                        <button type="submit" class="btn btn-outline-success"><i class="fa-solid fa-book-medical"></i> Registrar Libro</button>
-                                    </div>
-                                </div>
-                                
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- DataTales Example -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Lista de Categorias</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                    <thead>
-                                        <tr>
-                                            
-                                            <th>Titulo</th>
-                                            <th>Autor</th>
-                                            <th>Editorial</th>
-                                            <th>Año</th>
-                                            <th>Stock</th>
-                                            <th>Categoria</th>
-                                            <th></th>
-                                            <th></th>
-                                            
-                                        </tr>
-                                    </thead>
-                                    <tfoot>
-                                        <tr>
-                                            
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                        </tr>
-                                    </tfoot>
-                                    <tbody>
-                                        <tr th:each="item: ${listaLibros}">
-                                        
-                                        <td th:text="${item.titulo}"></td>
-                                        <td th:text="${item.autor}"></td>
-                                        <td th:text="${item.editorial}"></td>
-                                        <td th:text="${item.año}"></td>
-                                        <td th:text="${item.stock}"></td>
-                                        <td th:text="${item.categoria.nombre}"></td>
-                                        
-                                        <td>
-                                                <div class="text-center">
-                                                    <a th:href="@{/libro/editar/}+${item.id}" class="btn btn-warning">
-                                                        <i class="fa-solid fa-pen-to-square"></i>Editar
-                                                    </a>
-
-                                                </div>
-                                        </td>
-                                        <td>
-                                            <div class="text-center">
-                                                <a th:href="@{/libro/eliminar/{id}(id=${item.id})}" onclick="return confirm('Desea eliminar el libro de la base de datos?')" class="btn btn-outline-danger">
-                                                    <i class="fa-solid fa-trash"></i>Eliminar
-
-                                                </a>
-                                            </div>
-
-                                        </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                </form>
+            </div>
+            
+        </div>
+        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
+        <main class= "w-full overflow-y-auto h-screen">
+            <div class="">
+                <header th:replace="~{layout/fragmento :: navbar(Libros)}"></header>
+                <div class="p-7">
+                    <div th:replace="~{layout/modalAlert :: modalMessage(${mensaje}, ${tipo})}"></div>
+                    <div th:replace="~{layout/fragmento :: mainHeader('Agregar Libro', 'Gestión de Libros', 'Administra los Libros de la biblioteca')}"></div>
+                    <div class="rounded-3xl border border-neutral-300  overflow-hidden">
+                        <div class="bg-neutral-50 p-4 border-neutral-300 border-b">
+                        <div class="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center text-neutral-600">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass fa-sm absolute left-3 top-3 h-4 w-4 text-muted-foreground"></i>
+                            <input
+                                type="search"
+                                placeholder="Buscar Libros..."
+                                class="w-full sm:w-[300px] rounded-2xl pl-9 py-1.5 bg-white border border-neutral-300"
+                            />
+                            </div>
+                            <div class="flex gap-2">
+                            <button variant="outline" size="sm" class="py-1.5 px-5 rounded-2xl border border-neutral-300 bg-transparent cursor-pointer hover:bg-neutral-200">
+                                <i class="fa-solid fa-sort text-neutral-600 mr-1" ></i>
+                                Ordenar
+                            </button>
                             </div>
                         </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-[#fcfcfc]">
+                                    <tr>
+                                        <th class="text-left p-4 font-medium">Libro</th>
+                                        <th class="text-left p-4 font-medium">Autor</th>
+                                        <th class="text-left p-4 font-medium">Año de Publicacion</th>
+                                        <th class="text-left p-4 font-medium">Categoria</th>
+                                        <th class="text-left p-4 font-medium">Precio</th>
+                                        <th class="text-left p-4 font-medium">Stock</th>
+                                        <th class="text-end p-4 font-medium">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-neutral-300">
+                                    <tr th:each="item: ${listaLibros}" class="hover:bg-neutral-50">
+                                        <td class="p-4">
+                                            <div class="">
+                                                <p class="font-medium" th:text="${item.titulo}">Titulo</p>
+                                                <p class="text-sm text-muted-foreground text-neutral-500 font-medium" th:text="'ID: '+${item.id}">ID:</p>
+                                                <p class="text-sm text-muted-foreground text-neutral-500 font-medium" th:text="${item.editorial}">Editorial:</p>
+                                            </div>
+                                        </td>
+                                        <td class="p-4" th:text="${item.autor}">Autor</td>
+                                        <td class="p-4" th:text="${item.año}">Año de publicacion</td>
+                                        <td class="p-4">
+                                            <div class="capitalize text-xs ">
+                                                <span class=" py-1.5 px-2 font-bold rounded-xl border border-neutral-300" th:text="${item.categoria.nombre}"></span>
+                                            </div>
+                                        </td>
+                                        <td class="p-4">
+                                            <p class="font-medium capitalize" th:text="${item.price}">Precio</p>
+                                        </td>
+                                        <td class="p-4">
+                                            <p class="font-medium capitalize" th:text="${item.stock}">Stock</p>
+                                        </td>
+                                        <td class="p-4">
+                                            <div class="flex gap-2 justify-end">
+                                                <a th:href="@{/libro/editar/{id}(id=${item.id})}" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </a>
+                                                <button th:data-id="${item.id}" type="button" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${listaLibros != null and listaLibros.isEmpty()}" class="justify-center">
+                                        <td colspan="10" class="px-6 py-4 text-center text-gray-500">
+                                            No hay Libros registrados
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
-
-                </div>
-                <!-- /.container-fluid -->
-
-            </div>
-            <!-- End of Main Content -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
-
     <div th:replace="~{layout/fragmento :: librerias}" ></div>
+    <script>
+        function showModal(){
+            modal.classList.toggle('hidden')
+            modal.classList.toggle('flex')
+        }
+        var btnCancelar = document.querySelector('.btnCancelar');
+        var btnConfirmar = document.querySelector('.btnConfirm');
+        var btnDelete = document.querySelectorAll('.btnDelete');
+        var modal = document.querySelector('.modalAlert');
+        let id;
+
+        btnCancelar.addEventListener('click',showModal)
+
+        btnDelete.forEach((btn)=>{
+            btn.addEventListener('click',()=>{
+                id = btn.getAttribute('data-id');
+                console.log(id)
+                showModal();
+            })
+        })
+        btnConfirmar.addEventListener('click',()=>{
+            if(id){
+                window.location.href = `/libro/eliminar/${id}`
+            }
+        });
+        
+        var editButtonCancelar = document.querySelector(".btnCloseModalEdit");
+        if (editButtonCancelar) {
+            editButtonCancelar.addEventListener('click', ()=>{
+                window.location.href = `/libro/`
+            });
+        }
+    </script>
 </body>
 </html>

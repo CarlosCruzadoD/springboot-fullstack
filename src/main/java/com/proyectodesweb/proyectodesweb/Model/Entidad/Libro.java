@@ -20,21 +20,26 @@ public class Libro implements Serializable{
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
 
-    @Column(name="id_Libro")
+    @Column(name="id_libro")
     private Long id;
 
-    @Column(name = "Titulo")
+    @Column(name = "l_title")
     private String titulo;
 
-    @Column(name="Autor")
+    @Column(name="l_autor")
     private String autor;
 
-    @Column(name="Editorial")
+    @Column(name="l_editorial")
     private String editorial;
-    @Column(name="Año_publicacion")
+
+    @Column(name="l_year")
     private Long año;
-    @Column(name = "Stock")
+
+    @Column(name = "l_stock")
     private Long stock;
+
+    @Column(name = "l_price")
+    private double price;
 
     @ManyToOne
     @JoinColumn(name="id_Categoria")
@@ -95,11 +100,12 @@ public class Libro implements Serializable{
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
     }
-    
 
+    public double getPrice() {
+        return price;
+    }
 
-
-
-    
-
+    public void setPrice(double price) {
+        this.price = price;
+    }
 }

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.ICategoriaDAO;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Categoria;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 
 @Service
 public class CategoriaService implements ICategoriaService {
@@ -14,21 +15,18 @@ public class CategoriaService implements ICategoriaService {
     private ICategoriaDAO categoriaDAO;
 
     @Override
-    public String guardarCategoria(Categoria categoria) {
+    public MensajeRespuesta guardarCategoria(Categoria categoria) {
        try{
-         String rpta="";
          if(categoria.getId()==null){
-            rpta="Se actualizo informacion del libro";
+            categoriaDAO.save(categoria);
+            return new MensajeRespuesta("success", "Categoria registrado correctamente");
          }else{
-            rpta="Se actualizo la categoria";
+            categoriaDAO.save(categoria);
+            return new MensajeRespuesta("edit", "Categoria editada correctamente");
          }
-        
-
        }catch(Exception e){
-        return "Error"+e.getMessage();
+        return new MensajeRespuesta("Error", e.getMessage());
        }
-       categoriaDAO.save(categoria);
-       return "Se registro la categoria";
     }
 
     @Override
@@ -36,20 +34,16 @@ public class CategoriaService implements ICategoriaService {
        return(List<Categoria>)categoriaDAO.findAll();}
 
     @Override
-    public String eliminarCategoria(Long id) {
-      categoriaDAO.deleteById(id);
-      return "SE ELIMINO LA CATEGORIA";
+    public MensajeRespuesta eliminarCategoria(Long id) {
+      try{
+         categoriaDAO.deleteById(id);
+         return new MensajeRespuesta("deleted", "Se elimino la Categoria con exito");
+      }catch(Exception e){
+         return new MensajeRespuesta("Error", e.getMessage());
+      }
     }
     @Override
     public Categoria buscarCategoria(Long id) {
       return categoriaDAO.findById(id).orElse(null);
-
-    
-
-    
-
    }
-    
-    
-
 }

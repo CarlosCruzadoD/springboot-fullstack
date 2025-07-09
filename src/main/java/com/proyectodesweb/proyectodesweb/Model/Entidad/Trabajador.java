@@ -1,6 +1,7 @@
 package com.proyectodesweb.proyectodesweb.Model.Entidad;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -40,7 +41,7 @@ public class Trabajador implements Serializable{
     private String rol;
 
     @Column(name = "t_date")
-    private String fecha;
+    private LocalDateTime fecha;
 
     @Column(name = "t_state")
     private String estado;
@@ -109,19 +110,19 @@ public class Trabajador implements Serializable{
         this.rol = rol;
     }
 
-    public String getFecha() {
-        return fecha;
-    }
-
-    public void setFecha(String fecha) {
-        this.fecha = fecha;
-    }
-
     public String getEstado() {
         return estado;
     }
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    public LocalDateTime getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(LocalDateTime fecha) {
+        this.fecha = fecha;
     }
 }

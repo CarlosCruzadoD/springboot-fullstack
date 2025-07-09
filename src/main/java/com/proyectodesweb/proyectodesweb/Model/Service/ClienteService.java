@@ -30,7 +30,7 @@ public class ClienteService implements IClienteService{
                 return new MensajeRespuesta("success", "Cliente registrado correctamente");
             }else{
                 clienteDAO.save(cliente);
-                return new MensajeRespuesta("edit", "Trabajador editado correctamente");
+                return new MensajeRespuesta("edit", "Cliente editado correctamente");
             }
         }catch(Exception e){
             return new MensajeRespuesta("Error", e.getMessage());

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Libro;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Service.ICategoriaService;
 import com.proyectodesweb.proyectodesweb.Model.Service.ILibroService;
 import com.proyectodesweb.proyectodesweb.Model.Service.LibroService;
@@ -32,8 +33,9 @@ public class LibroController {
     }
     @PostMapping("/guardar")
     public String guardar(Libro libro,RedirectAttributes flash){
-        String mensaje=libroService.guardarLibro(libro);
-        flash.addFlashAttribute("mensaje",mensaje);
+        MensajeRespuesta mensaje=libroService.guardarLibro(libro);
+        flash.addFlashAttribute("mensaje",mensaje.getMensaje());
+        flash.addFlashAttribute("tipo",mensaje.getTipo());
         return "redirect:/libro/";
     }
     @GetMapping("/editar/{id}")
@@ -41,12 +43,14 @@ public class LibroController {
         Libro libro=libroService.buscaLibro(id);
         model.addAttribute("libro", libro);
         model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
-        return "libro/editar";
+        model.addAttribute("listaLibros",libroService.cargarLibros());
+        return "libro/inicio";
     }
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable("id")Long id,RedirectAttributes flash){
-        String rpta=libroService.eliminarLibro(id);
-        flash.addFlashAttribute("mensaje", rpta);
+        MensajeRespuesta rpta=libroService.eliminarLibro(id);
+        flash.addFlashAttribute("mensaje",rpta.getMensaje());
+        flash.addFlashAttribute("tipo",rpta.getTipo());
         return "redirect:/libro/";
     }
     

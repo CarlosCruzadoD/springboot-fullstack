@@ -22,13 +22,11 @@
         <div class="add-modal absolute h-full w-full justify-center items-center bg-[#0000008c] z-50"
          th:classappend="${cliente.id_cliente} != null ? '!flex':''">
             <div class="add-card bg-white sm:max-w-[700px] rounded-xl p-5 shadow-lg border border-neutral-200">
-                <div th:if="${cliente.id_cliente != null}" class="p-3">
-                    <h3 
-                        th:text="${cliente.id_cliente} != null ? 
+                <div class="p-3">
+                    <h3 th:text="${cliente.id_cliente} != null ? 
                         'Editar Cliente':
-                        'Agregar Nuevo Cliente'"
-                        class="text-2xl font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-                        
+                        'Agregar Nuevo Cliente'" class="text-2xl font-semibold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                        Editar Cliente
                     </h3>
                     <p th:text="${cliente.id_cliente} != null ? 
                     'Edita los datos de un usuario en el sistema de la biblioteca.':
@@ -121,51 +119,51 @@
                                         <th class="text-left p-4 font-medium">Telefono</th>
                                         <th class="text-left p-4 font-medium">Direccion</th>
                                         <th class="text-left p-4 font-medium">Estado</th>
-                                        <th class="text-center p-4 font-medium">Acciones</th>
+                                        <th class="text-end p-4 font-medium">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-neutral-300">
-                                <tr th:each="item: ${listaClientes}" class="hover:bg-neutral-50">
-                                    <td class="p-4">
-                                        <div class="flex items-center gap-3">
-                                            <div class="h-10 w-10 bg-neutral-300 relative rounded-full">
-                                                <i class="fa-solid fa-user text-neutral-600 absolute top-1/2 left-1/2 -translate-1/2"></i>
+                                    <tr th:each="item: ${listaClientes}" class="hover:bg-neutral-50">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <div class="h-10 w-10 bg-neutral-300 relative rounded-full">
+                                                    <i class="fa-solid fa-user text-neutral-600 absolute top-1/2 left-1/2 -translate-1/2"></i>
+                                                </div>
+                                                <div>
+                                                    <p class="font-medium" th:text="${item.nombre}+' '+${item.apellidos}">Cliente</p>
+                                                    <p class="text-sm text-muted-foreground text-neutral-500 font-medium" th:text="'ID: '+${item.id_cliente}">ID:</p>
+                                                </div>
                                             </div>
-                                            <div>
-                                                <p class="font-medium" th:text="${item.nombre}+' '+${item.apellidos}">Cliente</p>
-                                                <p class="text-sm text-muted-foreground text-neutral-500 font-medium" th:text="'ID: '+${item.id_cliente}">ID:</p>
+                                        </td>
+                                        <td class="p-4" th:text="${item.dni}">DNI</td>
+                                        <td class="p-4" th:text="${item.telefono}">
+                                        </td>
+                                        <td class="p-4">
+                                            <p class="font-medium capitalize" th:text="${item.direccion}">Direccion</p>
+                                        </td>
+                                        
+                                        <td class="p-4">
+                                            <div class="capitalize text-xs ">
+                                                <span class=" py-1.5 px-2 font-bold rounded-xl " th:text="${item.estado}"
+                                                th:classappend=" ${item.estado} == 'activo' ? 'bg-green-200 text-green-700':'bg-amber-200 text-amber-700'" ></span>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td class="p-4" th:text="${item.dni}">DNI</td>
-                                    <td class="p-4" th:text="${item.telefono}">
-                                    </td>
-                                    <td class="p-4">
-                                        <p class="font-medium capitalize" th:text="${item.direccion}">Direccion</p>
-                                    </td>
-                                    
-                                    <td class="p-4">
-                                        <div class="capitalize text-xs ">
-                                            <span class=" py-1.5 px-2 font-bold rounded-xl " th:text="${item.estado}"
-                                            th:classappend=" ${item.estado} == 'activo' ? 'bg-green-200 text-green-700':'bg-amber-200 text-amber-700'" ></span>
-                                        </div>
-                                    </td>
-                                    <td class="p-4">
-                                        <div class="flex gap-2 justify-center">
-                                            <a th:href="@{/cliente/editar/{id}(id=${item.id_cliente})}" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
-                                                <i class="fa-solid fa-pen-to-square"></i>
-                                            </a>
-                                            <button th:data-id="${item.id_cliente}" type="button" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
-                                                <i class="fa-solid fa-trash-can"></i>
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr th:if="${listaClientes.isEmpty()}" class="bg-amber-200 flex justify-center">
-                                    <td class="px-6 py-4 text-center text-gray-500">
-                                        No hay clientes registrados
-                                    </td>
-                                </tr>
+                                        </td>
+                                        <td class="p-4">
+                                            <div class="flex gap-2 justify-end">
+                                                <a th:href="@{/cliente/editar/{id}(id=${item.id_cliente})}" class="hover:bg-neutral-200 cursor-pointer px-5 py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </a>
+                                                <button th:data-id="${item.id_cliente}" type="button" class="btnDelete hover:bg-neutral-200 px-5 cursor-pointer py-2 rounded-lg flex justify-center items-center">
+                                                    <i class="fa-solid fa-trash-can"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${listaClientes.isEmpty()}" class="flex justify-center">
+                                        <td class="px-6 py-4 text-center text-gray-500">
+                                            No hay clientes registrados
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
