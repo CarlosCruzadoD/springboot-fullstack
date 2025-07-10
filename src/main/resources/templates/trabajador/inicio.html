@@ -102,7 +102,7 @@
             </div>
             
         </div>
-        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
+       <aside th:replace="~{layout/fragmento :: sidebar(${username})}"></aside>
         <main class= "w-full overflow-y-auto h-screen">
             <div class="">
                 <header th:replace="~{layout/fragmento :: navbar(Trabajador)}"></header>

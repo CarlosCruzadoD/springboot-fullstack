@@ -20,13 +20,13 @@
 </head>
 <body id="page-top">
     <div class="flex">
-        <aside th:fragment="sidebar" class="aside border-r border-neutral-300 h-screen">
+        <aside th:fragment="sidebar(nombre)" class="aside border-r border-neutral-300 h-screen">
             <div class="flex h-full flex-col">
                 <div class="flex p-6 items-center justify-start">
                     <div class="py-2 px-3 rounded mr-2">
                         <i class="fas fa-laugh-wink"></i>
                     </div>
-                    <h2 class="font-medium text-lg">LIBRERIA</h2>
+                    <h2 class="font-medium text-lg">El Amauta</h2>
                 </div>
                 <form class="p-3">
                     <div class=" flex items-center relative">
@@ -70,7 +70,7 @@
                     </li>
 
                     <li class="hover:bg-neutral-200 rounded-4xl">
-                        <a class="flex gap-2 items-center text-neutral-600 px-4 py-[10px]">
+                        <a th:href="@{/prestamo/}" class="flex gap-2 items-center text-neutral-600 px-4 py-[10px]">
                             <i class="fa-solid fa-dollar-sign"></i>
                             <span>Prestamos</span></a>
                     </li>
@@ -80,13 +80,13 @@
                         <button class="flex w-full items-center justify-between rounded-2xl px-3 py-2 text-sm font-medium hover:bg-muted">
                             <div class="flex items-center gap-3">
                                 <i class="fa-solid fa-user"></i>
-                                <span>Usuario</span>
+                                <span th:text="${nombre}">Usuario</span>
                             </div>
                         </button>
-                        <button class="flex w-full justify-between hover:bg-neutral-200 cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium hover:bg-muted">
+                        <a th:href="@{/logout}" class="flex w-full justify-between hover:bg-neutral-200 cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-sm font-medium hover:bg-muted">
                             <span>Cerrar Sesion</span>
                             <i class="fa-solid fa-right-from-bracket"></i>
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -129,16 +129,6 @@
                 </div>
             </div>
 
-            <!-- Footer -->
-            <footer class="sticky-footer bg-white">
-                <div class="container my-auto">
-                    <div class="copyright text-center my-auto">
-                        <span>Copyright &copy; Soluciones Web UPN 2025</span>
-                    </div>
-                </div>
-            </footer>
-            <!-- End of Footer -->
-
         </main>
         
 
@@ -169,7 +159,6 @@
         <script th:src="@{/assests/datatables/datatables.min.js}"></script>
         <script th:src="@{/assests/datatables/jquery.dataTables.min.js}"></script>
         <script th:src="@{/assests/datatables/dataTables.bootstrap4.min.js}"></script>
-        <script th:src="@{/js/validation.js}"></script>
         <script>
             var addCard = document.querySelector(".add-card");
             var addButton = document.querySelector(".add-button");

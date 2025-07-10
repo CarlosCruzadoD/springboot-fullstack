@@ -17,6 +17,9 @@ public class CategoriaService implements ICategoriaService {
     @Override
     public MensajeRespuesta guardarCategoria(Categoria categoria) {
        try{
+         if(categoria.getNombre().equals("")|| categoria.getDescripcion().equals("")){
+            return new MensajeRespuesta("Error", "Completar todo los campos");
+         }
          if(categoria.getId()==null){
             categoriaDAO.save(categoria);
             return new MensajeRespuesta("success", "Categoria registrado correctamente");

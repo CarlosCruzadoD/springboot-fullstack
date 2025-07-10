@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Trabajador;
 import com.proyectodesweb.proyectodesweb.Model.Service.ITrabajadorService;
+
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -22,7 +25,9 @@ public class TrabajadorController {
     private ITrabajadorService trabajadorService;
 
     @GetMapping("/")
-    public String inicio(Model model) {
+    public String inicio(Model model, HttpServletRequest request) {
+        String username = (String) request.getAttribute("username");
+        model.addAttribute("username",username);
         Trabajador trabajador = new Trabajador();
         model.addAttribute(trabajador);
         model.addAttribute("listaTrabajadores", trabajadorService.cargarTrabajadores());
@@ -47,9 +52,15 @@ public class TrabajadorController {
 
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable("id") Long id, RedirectAttributes flash){
-        MensajeRespuesta rpta = trabajadorService.eliminarTrabajador(id);
-        flash.addFlashAttribute("mensaje",rpta.getMensaje());
-        flash.addFlashAttribute("tipo",rpta.getTipo());
+        Trabajador trabajador = trabajadorService.buscarTrabajador(id);
+        if (trabajador.getEstado().equals("activo")) {
+            trabajador.setEstado("inactivo");
+            trabajadorService.guardarTrabajador(trabajador);
+        }else{
+            MensajeRespuesta rpta = trabajadorService.eliminarTrabajador(id);
+            flash.addFlashAttribute("mensaje",rpta.getMensaje());
+            flash.addFlashAttribute("tipo",rpta.getTipo());
+        }
         return "redirect:/trabajador/";
     }
 

@@ -26,6 +26,15 @@ public class TrabajadorService implements ITrabajadorService {
     @Override
     public MensajeRespuesta guardarTrabajador(Trabajador trabajador) {
         try{
+            if(trabajador.getNombre().equals("")|| 
+                trabajador.getApellidos().equals("")|| 
+                trabajador.getContrasena().equals("")|| 
+                trabajador.getDni().equals("")|| 
+                trabajador.getEmail().equals("")|| 
+                trabajador.getRol().equals("")|| 
+                trabajador.getTelefono().equals("")){
+            return new MensajeRespuesta("Error", "Completar todo los campos");
+            }
             if(trabajador.getEstado() == "" || trabajador.getEstado() == null){
                 trabajador.setEstado("activo");
             }
@@ -59,4 +68,20 @@ public class TrabajadorService implements ITrabajadorService {
         }
     }
 
+    @Override
+    public String validarCredenciales(String email, String password) {
+        Trabajador t = trabajadorDAO.findByEmail(email);
+        if (t == null) {
+            System.out.println("t: " + t);
+            return null;
+        };
+        if (password.equals(t.getContrasena())) {
+            return t.getNombre(); 
+            
+        }else{
+            System.out.println("passs: " + t.getContrasena());
+            return null;
+        }
+        
+    }
 }

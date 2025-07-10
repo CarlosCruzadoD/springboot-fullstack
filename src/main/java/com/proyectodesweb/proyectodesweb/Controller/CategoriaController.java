@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Categoria;
-import com.proyectodesweb.proyectodesweb.Model.Entidad.Cliente;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Service.ICategoriaService;
+
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 @Controller
 @RequestMapping("/categorias")
 
@@ -21,8 +23,9 @@ public class CategoriaController {
     private ICategoriaService categoriaService;
     @GetMapping("/")
 
-    public String inicio(Model model){
-        // Categoria categoria = new Categoria();
+    public String inicio(Model model, HttpServletRequest request){
+        String username = (String) request.getAttribute("username");
+        model.addAttribute("username",username);
         model.addAttribute("categoria",new Categoria());
         model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
         return "categorias/inicio";

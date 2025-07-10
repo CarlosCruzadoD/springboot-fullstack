@@ -73,7 +73,6 @@
                                 <option value="">Seleccione una categoria</option>
                                 <option th:each="item:${listaCategorias}" th:value="${item.id}" th:text="${item.nombre}"></option>
                             </select>
-                            <!-- <input id="stock" th:field="*{stock}" maxlength="9" type="text"  placeholder="Productos en almacen" required> -->
                         </div>
                     </div>
                     <div class="mt-3">
@@ -95,7 +94,7 @@
             </div>
             
         </div>
-        <aside th:replace="~{layout/fragmento :: sidebar}"></aside>
+        <aside th:replace="~{layout/fragmento :: sidebar(${username})}"></aside>
         <main class= "w-full overflow-y-auto h-screen">
             <div class="">
                 <header th:replace="~{layout/fragmento :: navbar(Libros)}"></header>

@@ -14,6 +14,8 @@ import com.proyectodesweb.proyectodesweb.Model.Entidad.Cliente;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Service.IClienteService;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 
 @Controller
 @RequestMapping("/cliente")
@@ -23,7 +25,9 @@ public class ClienteController {
     private IClienteService clienteService;
 
     @GetMapping("/")
-    public String inicio(Model model) {
+    public String inicio(Model model, HttpServletRequest request) {
+        String username = (String) request.getAttribute("username");
+        model.addAttribute("username",username);
         Cliente cliente = new Cliente();
         model.addAttribute(cliente);
         model.addAttribute("listaClientes", clienteService.cargarClientes());

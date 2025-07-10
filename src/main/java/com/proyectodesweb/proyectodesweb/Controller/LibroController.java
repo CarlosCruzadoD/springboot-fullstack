@@ -1,5 +1,9 @@
 package com.proyectodesweb.proyectodesweb.Controller;
 
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,6 +19,9 @@ import com.proyectodesweb.proyectodesweb.Model.Service.ICategoriaService;
 import com.proyectodesweb.proyectodesweb.Model.Service.ILibroService;
 import com.proyectodesweb.proyectodesweb.Model.Service.LibroService;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 @Controller
 @RequestMapping("/libro")
 public class LibroController {
@@ -23,7 +30,9 @@ public class LibroController {
     @Autowired
     private ICategoriaService categoriaService;
     @GetMapping("/")
-    public String inicio(Model model){
+    public String inicio(Model model, HttpServletRequest request){
+        String username = (String) request.getAttribute("username");
+        model.addAttribute("username",username);
         Libro libro=new Libro();
         model.addAttribute("libro",libro);
         model.addAttribute("listaCategorias", categoriaService.cargarCategorias());
@@ -54,6 +63,32 @@ public class LibroController {
         return "redirect:/libro/";
     }
     
-    
+    @GetMapping("/reporte-csv")
+    public void exportCSV(HttpServletResponse response) throws IOException{
+        response.setContentType("text/csv");
+        response.setHeader("Content-Disposition", "attachment; filename=listaDeLibros.csv");
+
+        List<Libro>libros=libroService.cargarLibros();
+
+        PrintWriter writer = response.getWriter();
+        writer.println("ID;Título;Autor;Editorial;Año;Categoría;Precio;Stock");
+
+        for (Libro libro : libros) {
+            writer.printf(
+                "%d;%s;%s;%s;%d;%s;%.2f;%d%n",
+                libro.getId(),
+                libro.getTitulo(),
+                libro.getAutor(),
+                libro.getEditorial(),
+                libro.getAño(),
+                libro.getCategoria() != null ? libro.getCategoria().getNombre() : "",
+                libro.getPrice(),
+                libro.getStock()
+            );
+        }
+
+        writer.flush();
+        writer.close();
+    }
 
 }

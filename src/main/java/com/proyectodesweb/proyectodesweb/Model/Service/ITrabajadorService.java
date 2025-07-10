@@ -11,5 +11,6 @@ public interface ITrabajadorService {
     public MensajeRespuesta guardarTrabajador(Trabajador trabajador);
     public Trabajador buscarTrabajador(Long id);
     public MensajeRespuesta eliminarTrabajador(Long id);
+    public String validarCredenciales(String email, String password);
 
 }
