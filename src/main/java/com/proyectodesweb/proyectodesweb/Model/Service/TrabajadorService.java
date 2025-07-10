@@ -33,7 +33,7 @@ public class TrabajadorService implements ITrabajadorService {
                 trabajador.getEmail().equals("")|| 
                 trabajador.getRol().equals("")|| 
                 trabajador.getTelefono().equals("")){
-            return new MensajeRespuesta("Error", "Completar todo los campos");
+                return new MensajeRespuesta("Error", "Completar todo los campos");
             }
             if(trabajador.getEstado() == "" || trabajador.getEstado() == null){
                 trabajador.setEstado("activo");

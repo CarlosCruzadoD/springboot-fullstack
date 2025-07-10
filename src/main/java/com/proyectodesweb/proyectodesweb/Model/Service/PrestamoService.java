@@ -1,11 +1,15 @@
 package com.proyectodesweb.proyectodesweb.Model.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.IPrestamoDAO;
+import com.proyectodesweb.proyectodesweb.Model.Entidad.EstadoPrestamo;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Prestamo;
 
@@ -18,6 +22,16 @@ public class PrestamoService implements IPrestamoService {
     @Override
     public MensajeRespuesta guardarPrestamo(Prestamo prestamo) {
         try{
+            if(prestamo.getCliente()== null|| prestamo.getTrabajador()== null|| prestamo.getLibro() == null ||
+                prestamo.getFechaDevolucion()== null ){
+                    return new MensajeRespuesta("Error", "Completar todo los campos");
+            }
+            if(prestamo.getP_state() == EstadoPrestamo.devuelto){
+                prestamo.setFechaDevolucionReal(LocalDate.now());
+            };
+            if(prestamo.getFechaPrestamo() == null){
+                prestamo.setFechaPrestamo(new Date());
+            }
             if(prestamo.getId() == null){
                 prestamoDAO.save(prestamo);
                 return new MensajeRespuesta("success", "Prestamo guardado correctamente");
@@ -25,8 +39,7 @@ public class PrestamoService implements IPrestamoService {
                 prestamoDAO.save(prestamo);
                 return new MensajeRespuesta("edit", "Prestamo editado correctamente");
             }
-            
-
+    
         }catch(Exception e){
             return new MensajeRespuesta("Error", e.getMessage());
         }

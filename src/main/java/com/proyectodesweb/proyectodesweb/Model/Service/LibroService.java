@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.proyectodesweb.proyectodesweb.Model.Entidad.Categoria;
 
 import com.proyectodesweb.proyectodesweb.Model.Dao.ILibroDAO;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Libro;
@@ -19,27 +18,31 @@ public class LibroService implements ILibroService {
     private ICategoriaService categoriaService;
 
     @Override
-public MensajeRespuesta guardarLibro(Libro libro) {
-    try {
-        Long idCategoria = libro.getCategoria().getId();
-        var categoriaBD = categoriaService.buscarCategoria(idCategoria);
+    public MensajeRespuesta guardarLibro(Libro libro) {
+        try {
+            if(libro.getAutor().equals("") || libro.getAño() == 00 || libro.getCategoria()== null || libro.getEditorial().equals("") 
+            || libro.getPrice() == 00 || libro.getTitulo().equals("") || libro.getStock()== 0){
+                 return new MensajeRespuesta("Error", "Completar todo los campos");
+            }
+            Long idCategoria = libro.getCategoria().getId();
+            var categoriaBD = categoriaService.buscarCategoria(idCategoria);
 
-        if (categoriaBD == null) {
-            return new MensajeRespuesta("Error", "La categoría no existe");
-        }
-        libro.setCategoria(categoriaBD);
-        if (libro.getId() == null) {
-            libroDAO.save(libro);
-            return new MensajeRespuesta("success", "Se registró el libro exitosamente");
-        } else {
-            libroDAO.save(libro);
-            return new MensajeRespuesta("edit", "Libro editado correctamente");
-        }
+            if (categoriaBD == null) {
+                return new MensajeRespuesta("Error", "La categoría no existe");
+            }
+            libro.setCategoria(categoriaBD);
+            if (libro.getId() == null) {
+                libroDAO.save(libro);
+                return new MensajeRespuesta("success", "Se registró el libro exitosamente");
+            } else {
+                libroDAO.save(libro);
+                return new MensajeRespuesta("edit", "Libro editado correctamente");
+            }
 
-    } catch (Exception e) {
-        return new MensajeRespuesta("Error", e.getMessage());
+        } catch (Exception e) {
+            return new MensajeRespuesta("Error", e.getMessage());
+        }
     }
-}
 
 
     @Override

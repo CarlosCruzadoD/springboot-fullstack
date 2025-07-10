@@ -22,6 +22,11 @@ public class ClienteService implements IClienteService{
     @Override
     public MensajeRespuesta guardarCliente(Cliente cliente) {
         try{
+            if(cliente.getNombre().equals("")|| cliente.getApellidos().equals("") || cliente.getDni().equals("")||
+            cliente.getTelefono().equals("")|| cliente.getDireccion().equals("")|| cliente.getFecha().equals("") || 
+            cliente.getEstado().equals("")){
+                            return new MensajeRespuesta("Error", "Completar todos los campos");
+            }
             if(cliente.getEstado() == "" || cliente.getEstado() == null){
                 cliente.setEstado("activo");
             }

@@ -44,9 +44,16 @@ public class ClienteController {
 
     @GetMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id, RedirectAttributes flash){
-        MensajeRespuesta respuesta = clienteService.eliminarCliente(id);
+        Cliente cliente = clienteService.buscarCliente(id);
+        if (cliente.getEstado().equals("activo")) {
+            cliente.setEstado("inactivo");
+            clienteService.guardarCliente(cliente);
+        }
+        else{
+            MensajeRespuesta respuesta = clienteService.eliminarCliente(id);
         flash.addFlashAttribute("mensaje",respuesta.getMensaje());
         flash.addFlashAttribute("tipo",respuesta.getTipo());
+        }
         return "redirect:/cliente/";
     }
 

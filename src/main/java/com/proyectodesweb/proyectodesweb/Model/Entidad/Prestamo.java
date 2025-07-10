@@ -1,7 +1,10 @@
 package com.proyectodesweb.proyectodesweb.Model.Entidad;
 
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.LocalDate;
+import java.util.Date;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -36,13 +39,16 @@ public class Prestamo implements Serializable {
     Libro libro;
 
     @Column(name = "p_date")
+    @DateTimeFormat(pattern = "yyyy-MM-dd") 
     private Date fechaPrestamo;
 
     @Column(name = "p_dateReturn")
-    private Date fechaDevolucion; 
+    @DateTimeFormat(pattern = "yyyy-MM-dd") 
+    private LocalDate fechaDevolucion; 
 
     @Column(name = "p_dateRealReturn")
-    private Date fechaDevolucionReal;
+    @DateTimeFormat(pattern = "yyyy-MM-dd") 
+    private LocalDate fechaDevolucionReal;
 
     @Enumerated(EnumType.STRING)
     private EstadoPrestamo p_state;
@@ -71,19 +77,19 @@ public class Prestamo implements Serializable {
         this.trabajador = trabajador;
     }
 
-    public Date getFechaDevolucion() {
+    public LocalDate getFechaDevolucion() {
         return fechaDevolucion;
     }
 
-    public void setFechaDevolucion(Date fechaDevolucion) {
+    public void setFechaDevolucion(LocalDate fechaDevolucion) {
         this.fechaDevolucion = fechaDevolucion;
     }
 
-    public Date getFechaDevolucionReal() {
+    public LocalDate getFechaDevolucionReal() {
         return fechaDevolucionReal;
     }
 
-    public void setFechaDevolucionReal(Date fechaDevolucionReal) {
+    public void setFechaDevolucionReal(LocalDate fechaDevolucionReal) {
         this.fechaDevolucionReal = fechaDevolucionReal;
     }
 

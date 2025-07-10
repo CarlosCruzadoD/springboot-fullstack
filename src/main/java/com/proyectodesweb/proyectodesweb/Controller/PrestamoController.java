@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.proyectodesweb.proyectodesweb.Model.Entidad.MensajeRespuesta;
 import com.proyectodesweb.proyectodesweb.Model.Entidad.Prestamo;
 import com.proyectodesweb.proyectodesweb.Model.Service.IClienteService;
 import com.proyectodesweb.proyectodesweb.Model.Service.ILibroService;
@@ -44,8 +45,8 @@ public class PrestamoController {
 
     @PostMapping("/guardar")
     public String guardar(Prestamo prestamo, RedirectAttributes flash) {
-        String mensaje = prestamoService.guardarPrestamo(prestamo);
-        flash.addFlashAttribute("Mensaje",mensaje);
+        MensajeRespuesta mensaje = prestamoService.guardarPrestamo(prestamo);
+        flash.addFlashAttribute("mensaje",mensaje.getMensaje());
         return "redirect:/prestamo/";
         
     }

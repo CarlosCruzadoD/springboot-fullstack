@@ -62,16 +62,12 @@
                             </select>
                             <!-- <input id="editorial" th:field="*{editorial}"  pattern="^\d{8,9}$" type="text" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Editorial" required> -->
                         </div>
-                        <div class="flex-1 flex flex-col min-w-[300px]">
-                            <label class="font-medium p-2">Fecha de Préstamo:</label>
-                            <input  th:field="*{fechaPrestamo}" type="date" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Fecha" required>
-                        </div>
                     </div>
 
                     <div class="flex flex-col gap-x-5 md:flex-row">
                         <div class="flex flex-col min-w-[300px]">
                             <label class="font-medium p-2">Fecha de Devolución:</label>
-                            <input th:field="*{fechaDevolucion}" type="date" class="border border-neutral-300 rounded-xl px-5 py-2 w-full" placeholder="Productos en almacen" required>
+                            <input th:field="*{fechaDevolucion}" type="date" class="border border-neutral-300 rounded-xl px-5 py-2 w-full"  required>
                         </div>
                         <div class="flex flex-col min-w-[300px]">
                             <label for="estadoPrestamo" class="font-medium p-2">Estado:</label>
@@ -163,6 +159,7 @@
                                         <td class="p-4">
                                             <p class="font-medium" th:text="'Prestamo: ' + ${item.fechaPrestamo}"></p>
                                             <p class="text-neutral-500" th:text="'Vence: ' + ${item.fechaDevolucion}"></p>
+                                            <p th:if="${item.fechaDevolucionReal != null}" class="text-neutral-500" th:text="'Devolución: ' + ${item.fechaDevolucion}"></p>
                                         </td>
                                        <td class="p-4">
                                             <div class="capitalize text-xs ">
