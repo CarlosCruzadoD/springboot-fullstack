@@ -1,42 +1,35 @@
-CREATE DATABASE libreriaSpring;
-USE libreriaSpring;
+# 📊 Dashboard con Spring Boot
 
-CREATE TABLE IF NOT EXISTS Trabajadores (
-    id_Trabajador INT AUTO_INCREMENT PRIMARY KEY,
-    Nombre VARCHAR(100) NOT NULL,
-    Apellido VARCHAR(100) NOT NULL,
-    DNI VARCHAR(20) UNIQUE NOT NULL,
-    Telefono VARCHAR(20),
-    Direccion VARCHAR(200),
-    Correo VARCHAR(100),
-    Contrasena VARCHAR(300)
-);
+Este proyecto es un **dashboard** desarrollado en **Java con Spring Boot**, como parte de mi formación académica. Su objetivo es gestionar y visualizar información de manera eficiente a través de una interfaz clara y organizada, conectada a una base de datos relacional.
 
+## 🚀 Características principales
 
-CREATE TABLE IF NOT EXISTS Categorias (
-    id_Categoria INT AUTO_INCREMENT PRIMARY KEY,
-    Nombre VARCHAR(100) NOT NULL,
-    Descripcion TEXT
-);
+- Desarrollo con **Spring Boot** y arquitectura en capas.  
+- **APIs RESTful** para la gestión de datos.  
+- **Conexión a MySQL** para almacenamiento persistente.  
+- Validaciones de datos mediante anotaciones.  
+- Dashboard con estadísticas y visualización de información.  
+- Código organizado y fácil de mantener.  
 
-CREATE TABLE IF NOT EXISTS Libros (
-    id_Libro INT AUTO_INCREMENT PRIMARY KEY,
-    Titulo VARCHAR(200) NOT NULL,
-    Autor VARCHAR(150) NOT NULL,
-    Editorial VARCHAR(100),
-    Año_Publicacion INT NOT NULL,
-    id_Categoria INT NOT NULL,
-    Stock INT NOT NULL,
-    FOREIGN KEY (id_Categoria) REFERENCES Categorias(id_Categoria)
-);
+## 🛠️ Tecnologías utilizadas
 
-CREATE TABLE IF NOT EXISTS Prestamos (
-    id_Prestamo 	INT AUTO_INCREMENT PRIMARY KEY,
-    id_Trabajador 	INT NOT NULL,
-    id_Libro 	INT NOT NULL,
-    Fecha_Prestamo 	DATE NOT NULL,
-    Fecha_Devolucion DATE NOT NULL,
-    Estado VARCHAR(20), -- 'Activo', 'Devuelto', 'Retrasado'
-    FOREIGN KEY (id_Trabajador) REFERENCES Trabajadores(id_Trabajador),
-    FOREIGN KEY (id_Libro) REFERENCES Libros(id_Libro)
-);
+- **Java 17**  
+- **Spring Boot**  
+- **MySQL**  
+- **Maven**  
+- **Thymeleaf**
+- **Git & GitHub**  
+
+## 📂 Estructura del proyecto
+
+```bash
+src
+├── main
+│   ├── java
+│   │   └── com.proyecto.proyectoweb
+│   │       ├── Controller   
+│   │       ├── Middleware   
+│   │       └── Model        
+│   └── resources
+│       ├── application.properties  # Configuración
+│       └── templates
